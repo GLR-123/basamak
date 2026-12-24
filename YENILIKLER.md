@@ -1,3 +1,2 @@
-- 1.6.1'de uygulamanın açılmamasına yol açan hata giderildi.
-- Telefon bağlantısı: GitHub anahtarına yapıştırırken karışan boşluk ve fazladan karakterler kendiliğinden ayıklanır.
-- Anahtar yanlış kopyalanınca ne yapacağını söyleyen daha açık uyarı.
+- Bağlı cihazlar listesi: hangi cihaz şu an açık, en son ne zaman açıktı ve kaç soru çözdün (Ayarlar, Telefon ve eşitleme).
+- Yeni bir cihaz bağlanınca haber verilir; bu sayfa açıkken liste 20 saniyede bir yenilenir.
