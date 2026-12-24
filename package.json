@@ -1,0 +1,57 @@
+{
+  "name": "basamak",
+  "productName": "Basamak",
+  "version": "1.2.2",
+  "description": "DGS'ye özel çalışma uygulaması",
+  "author": "Basamak",
+  "main": "app/main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "katex": "0.19.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "build": {
+    "appId": "com.basamak.dgs",
+    "files": [
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Basamak",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "installerSidebar": "build/side.bmp",
+      "uninstallerSidebar": "build/side.bmp",
+      "artifactName": "Basamak-Kurulum-${version}.${ext}"
+    }
+  }
+}

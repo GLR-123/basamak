@@ -1,0 +1,36 @@
+# package.json içindeki sürüm numarası artınca Windows kurulumunu derler ve yayımlar.
+name: Yayımla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: yayimla
+jobs:
+  derle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "yeni=0" >> "$GITHUB_OUTPUT"; else echo "yeni=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.s.outputs.yeni == '1'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.s.outputs.yeni == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+          npm ci
+          bash build/derle.sh
+      - if: steps.s.outputs.yeni == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.s.outputs.v }}
+        run: |
+          gh release create "v$V" "dist/Basamak-Kurulum-$V.exe" --target "$GITHUB_SHA" --title "Basamak $V" --notes-file YENILIKLER.md --latest

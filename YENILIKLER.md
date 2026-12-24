@@ -1,0 +1,2 @@
+- Yeni sürümler artık otomatik yayımlanıyor.
+- Güncellemeden sonra uygulama hangi sürümün kurulduğunu söylüyor.
