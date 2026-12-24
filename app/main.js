@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Tray, Menu, session, net } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Tray, Menu, session, net, crashReporter } = require('electron');
 const crypto = require('crypto');
 const path = require('path'), fs = require('fs'), { spawn } = require('child_process');
 const { DatabaseSync } = require('node:sqlite');
@@ -6,7 +6,14 @@ let win, splash, db, tray, arka = false, cikis = false;
 if (process.env.BASAMAK_VERI) app.setPath('userData', process.env.BASAMAK_VERI);
 app.commandLine.appendSwitch('lang', 'tr');
 app.setAppUserModelId('com.basamak.dgs');
-if (!app.requestSingleInstanceLock()) app.quit();
+/* ikinci kez açılırsa açık pencereye yönlendirip hiçbir şey başlatmadan hemen kapan */
+const tek = app.requestSingleInstanceLock(); if (!tek) app.exit(0);
+/* çökme kayıtları yalnız bu bilgisayarda kalır, hiçbir yere gönderilmez */
+if (tek) crashReporter.start({ uploadToServer: false });
+const hataYaz = (...a) => { try { const f = path.join(app.getPath('userData'), 'hata.log'); if (fs.existsSync(f) && fs.statSync(f).size > 2e5) fs.rmSync(f); fs.appendFileSync(f, `${new Date().toISOString()} ${app.getVersion()} ${a.join(' ')}\n`); } catch {} };
+app.on('child-process-gone', (e, d) => { if (d.reason !== 'clean-exit') hataYaz('süreç', d.type, d.name || '', d.reason, d.exitCode); });
+let yenile = 0;
+app.on('render-process-gone', (e, wc, d) => { if (d.reason === 'clean-exit' || cikis) return; hataYaz('pencere', wc === win?.webContents ? 'ana' : wc.getType(), d.reason, d.exitCode); if (wc === win?.webContents && Date.now() - yenile > 3e4) { yenile = Date.now(); wc.reload(); } });
 app.on('second-instance', () => { if (win) { win.show(); if (win.isMinimized()) win.restore(); win.focus(); } });
 const dbYol = () => path.join(app.getPath('userData'), 'basamak.db');
 function dbAc() {
@@ -47,7 +54,7 @@ function pencere() {
   for (const [ev, v] of [['enter-full-screen', true], ['leave-full-screen', false]]) win.on(ev, () => win.webContents.send('tam', v));
 }
 function tepsi(on) { arka = on; if (on && !tray) { tray = new Tray(path.join(__dirname, 'icon.png')); tray.setToolTip('Basamak'); tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Basamak’ı aç', click: () => win.show() }, { label: 'Çıkış', click: () => { cikis = true; app.quit(); } }])); tray.on('click', () => win.show()); } if (!on && tray) { tray.destroy(); tray = null; } }
-app.whenReady().then(() => { dbAc(); otoYedek(); session.fromPartition('persist:video').setPermissionRequestHandler((w, p, cb) => cb(p === 'fullscreen')); pencere(); });
+if (tek) app.whenReady().then(() => { dbAc(); otoYedek(); session.fromPartition('persist:video').setPermissionRequestHandler((w, p, cb) => cb(p === 'fullscreen')); pencere(); });
 app.on('before-quit', () => { cikis = true; });
 app.on('window-all-closed', () => { try { db.close(); } catch {} app.quit(); });
 const H = (n, f) => ipcMain.handle(n, async (e, ...a) => { if (e.sender !== win.webContents) throw new Error('yetkisiz'); return f(...a); });

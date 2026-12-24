@@ -1,3 +1,5 @@
+- Basamak açıkken simgeye yeniden basınca artık ikinci bir kopya başlamıyor, açık pencere öne geliyor.
+- Ana pencere beklenmedik biçimde kapanırsa kendini yeniler; hata kaydı yalnız bilgisayarında tutulur.
 - “Yeniden denetle” düğmesi artık hep görünür; İndir her zaman en yeni sürümü indirir.
 - Ayarlar her açıldığında ve saatte bir yeni sürüme bakılır.
 - Kâğıt testlerden QR kodları tamamen kaldırıldı.
