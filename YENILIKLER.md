@@ -1,2 +1,5 @@
-- Yeni sürümler artık otomatik yayımlanıyor.
-- Güncellemeden sonra uygulama hangi sürümün kurulduğunu söylüyor.
+- Kâğıt testlerden QR kodları tamamen kaldırıldı.
+- Kâğıt test sayfasında Tepe'ye soru sorabilirsin: soru numarasını seç, soruyu kendisi görür.
+- Seçtiğin sorunun konusundan 2024 ve 2025 çıkmış soruların çözüm videoları aynı sayfada.
+- Sonucu gir: yanıtlarını klavyeden yaz ya da optik formun fotoğrafını yükle; net, yanlış defteri ve istatistik kendiliğinden güncellenir.
+- Koç Tepe'ye fotoğraf eklenememesi düzeltildi.
