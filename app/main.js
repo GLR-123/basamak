@@ -41,17 +41,17 @@ function goc() {
 }
 function otoYedek() { try { const d = path.join(app.getPath('userData'), 'yedekler'); fs.mkdirSync(d, { recursive: true }); const f = path.join(d, `basamak-${new Date().toISOString().slice(0, 10)}.db`); if (!fs.existsSync(f)) db.exec(`VACUUM INTO '${f.replace(/'/g, "''")}'`); const L = fs.readdirSync(d).filter(x => /^basamak-.*\.db$/.test(x)).sort(); while (L.length > 7) fs.unlinkSync(path.join(d, L.shift())); } catch (e) { console.error('yedek', e.message); } }
 function pencere() {
-  const hizli = process.argv.includes('--hizli');
+  const gizli = process.argv.includes('--arka'), hizli = gizli || process.argv.includes('--hizli');
   if (!hizli) { splash = new BrowserWindow({ width: 560, height: 340, frame: false, resizable: false, transparent: true, center: true, skipTaskbar: true, icon: path.join(__dirname, 'icon.png'), webPreferences: { sandbox: true } }); splash.loadFile(path.join(__dirname, 'splash.html')); }
   win = new BrowserWindow({ width: 1360, height: 860, minWidth: 1040, minHeight: 680, show: false, backgroundColor: '#E8EFEC', icon: path.join(__dirname, 'icon.png'), title: 'Basamak', autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, webviewTag: true, backgroundThrottling: false } });
   win.removeMenu(); win.loadFile(path.join(__dirname, 'index.html'));
   const t0 = Date.now();
-  win.once('ready-to-show', () => setTimeout(() => { if (splash && !splash.isDestroyed()) splash.destroy(); if (!hizli) win.maximize(); win.show(); win.focus(); }, hizli ? 0 : Math.max(0, 2600 - (Date.now() - t0))));
+  win.once('ready-to-show', () => setTimeout(() => { if (splash && !splash.isDestroyed()) splash.destroy(); if (gizli) { arka = true; return; } if (!hizli) win.maximize(); win.show(); win.focus(); }, hizli ? 0 : Math.max(0, 2350 - (Date.now() - t0))));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.webContents.on('will-attach-webview', (e, wp, pr) => { delete wp.preload; wp.nodeIntegration = false; wp.contextIsolation = true; if (!/^https:\/\/(www|m)\.youtube\.com\//.test(pr.src)) e.preventDefault(); });
   win.webContents.on('did-attach-webview', (e, wc) => { wc.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; }); wc.on('will-navigate', (ev, url) => { if (!/^https:\/\/([\w-]+\.)*(youtube\.com|google\.com|google\.com\.tr)\//.test(url)) { ev.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } }); });
-  win.on('close', e => { if (arka && !cikis) { e.preventDefault(); win.hide(); } });
+  win.on('close', e => { if (arka && !cikis) { e.preventDefault(); win.hide(); if (!kvAl('arkaBilgi')) { kvKoy('arkaBilgi', 1); win.webContents.send('arka'); } } });
   win.webContents.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && i.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); } });
   for (const [ev, v] of [['enter-full-screen', true], ['leave-full-screen', false]]) win.on(ev, () => win.webContents.send('tam', v));
 }
@@ -111,6 +111,7 @@ H('gunKur', async () => { if (!indirilen || !bulunan || !fs.existsSync(indirilen
 H('disari', u => { if (/^https:\/\//.test(u)) shell.openExternal(u); });
 H('tam', () => win.setFullScreen(!win.isFullScreen()));
 H('olcek', v => { const k = [0.9, 1, 1.1, 1.25].includes(v) ? v : 1; win.webContents.setZoomFactor(k); });
+H('acilis', v => { if (process.platform === 'win32') app.setLoginItemSettings({ openAtLogin: !!v, args: ['--arka'] }); });
 H('tepsi', v => tepsi(!!v));
 H('goster', () => { win.show(); win.focus(); });
 H('ai', async ({ id, sistem, mesajlar }) => {

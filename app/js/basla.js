@@ -1,2 +1,2 @@
 /* başlangıç: önce veriler, sonra (açıksa) eşitleme, sonra günün planı */
-(async()=>{await yukle();gorunum();if(A().arka)API.tepsi(true);if(!API.web||S.kv.es_durum)$('#app').innerHTML=S.kv.es_durum?'<p class="acl">Veriler eşitleniyor</p>':'';await esBasla();if(!A().kurulum)SF='kur';else planYap();ciz()})();
+(async()=>{await yukle();gorunum();if(A().arka)API.tepsi(true);const t0=Date.now();if(API.web||S.kv.es_durum)$('#app').innerHTML=`<div class="acl"><div>${LOGO}<b>Basamak</b>${S.kv.es_durum?'<p>Veriler eşitleniyor</p>':''}</div></div>`;await esBasla();if(API.web&&!A().sakin)await new Promise(z=>setTimeout(z,Math.max(0,1150-(Date.now()-t0))));if(!A().kurulum)SF='kur';else planYap();ciz()})();

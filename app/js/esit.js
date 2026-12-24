@@ -1,7 +1,7 @@
 /* Eşitleme: her cihaz gizli depoda yalnız kendi klasörüne yazar, ötekilerin klasörünü okuyup birleştirir.
    Çözülen sorular ve denemeler toplanır; ayar, defter, plan gibi kayıtlarda en son değişen kazanır; XP ve süre cihazların toplamıdır. */
 const ES={ac:false,d:null,cal:false,hata:'',son:0};
-const ES_YEREL=new Set(['mod','renk','olcek','menu','sakin','arka','tema','bildirim']);
+const ES_YEREL=new Set(['mod','renk','olcek','menu','sakin','arka','tema','bildirim','acilis']);
 const ES_MAP=['fav','konu','net','rozet','hk','plan','ayar'];
 const esStr=v=>JSON.stringify(v),esH=s=>hsh(s)+'.'+s.length,esG=()=>gunS();
 /* yerel durumu yollara aç: yol -> değer */
@@ -43,7 +43,7 @@ const kir=ES.kirli||0;if(!kir)return n;const Y=esDosyalar(),gon=[];for(const y i
 if(gon.length){const c=await esIs('GET','/git/commits/'+bas);const t=await esIs('POST','/git/trees',{base_tree:c.tree.sha,tree:gon.map(([y])=>({path:y,mode:'100644',type:'blob',content:Y[y]}))});const y2=await esIs('POST','/git/commits',{message:`${D.ad}: ${gon.length} dosya`,tree:t.sha,parents:[bas]});try{await esIs('PATCH',`/git/refs/heads/${dal}`,{sha:y2.sha,force:false})}catch(e){if(e.st===422||e.st===409){await new Promise(z=>setTimeout(z,300+Math.random()*900));continue}throw e}D.bas=y2.sha;for(const[y,h]of gon)D.agac[y]=h;await _ham.put('es_durum',D)}
 if(ES.kirli===kir)ES.kirli=0;return n}throw new Error('Öteki cihaz aynı anda yazıyordu. Biraz sonra kendiliğinden denenecek.')}
 async function esitle(elle){if(!ES.ac)return;if(ES.cal){ES.yine=1;return}clearTimeout(_esS);ES.cal=true;esGoster();try{const n=await esTur();ES.hata='';ES.son=Date.now();ES.cal=false;if(n)esCiz();if(elle===1)tost('Eşitlendi.')}catch(e){ES.cal=false;ES.hata=e.message;ES.st=e.st;if(elle===1)tost(esc(e.message),'hat');if(e.st!==401&&e.st!==404&&e.st)esPlanla(12e4)}esGoster();if(ES.yine){ES.yine=0;esPlanla(4000)}}
-const esCiz=()=>{if(['coz','kur'].includes(SF)&&!(SF==='kur'&&A().kurulum))return;if(SF==='kur'){planYap();return git('ev')}const a=document.activeElement;if($('#ust').innerHTML||YG||aiB||a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){ES.ciz=1;return}const m=$('.ana-k'),y=m?.scrollTop;ciz();const m2=$('.ana-k');if(m2)m2.scrollTop=y};
+const esCiz=()=>{if(['coz','kur','ksinav'].includes(SF)&&!(SF==='kur'&&A().kurulum))return;if(SF==='kur'){planYap();return git('ev')}const a=document.activeElement;if($('#ust').innerHTML||YG||aiB||a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){ES.ciz=1;return}const m=$('.ana-k'),y=m?.scrollTop;ciz();const m2=$('.ana-k');if(m2)m2.scrollTop=y};
 const esYeniD=(ad)=>({v:1,id:(API.web?'tel':'pc')+'-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>x.toString(16).padStart(2,'0')).join(''),ad,g:{},say:{},dig:{},adlar:{},gor:[],agac:{},bas:'',dal:'main'});
 /* ilk bağlanış: depoda veri varsa oradaki kayıtlar bu cihazın varsayılanlarını ezer */
 async function esBagla(depo,token){const r=await API.esAyarla({depo:depo.trim(),token:token.trim()});if(r?.hata)return r.hata;let b;try{b=await esIs('GET','')}catch(e){await API.esKaldir();return e.message}if(!b.private){await API.esKaldir();return'Bu depo herkese açık. Verilerin görünmesin diye yalnız gizli (Private) depo kabul edilir.'}if(!b.permissions?.push){await API.esKaldir();return'Bu anahtar depoya yazamıyor. Anahtarda Contents iznini “Read and write” yap.'}

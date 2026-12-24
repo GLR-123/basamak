@@ -27,3 +27,4 @@
 .web .kur{display:block;height:100dvh;overflow:auto}.web .kurs{padding:calc(22px + env(safe-area-inset-top)) 22px 0}.web .kurs h1{font-size:34px;margin-top:20px}.web .kurs p{font-size:16px}.web .kurm{margin:16px -22px 0;width:calc(100% + 44px);height:90px}.web .kurf{padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:none;overflow:visible}
 .web .ygs{width:100%}.web .ygr{justify-content:center;gap:9px}.web .ygr button{width:36px;height:36px}.web .ygson{position:sticky;bottom:-18px;background:var(--yuz);padding:10px 0;flex-wrap:wrap}.web .kgn button{width:44px;height:42px}
 }
+@media(max-width:760px){.web .adms,.web .ksk{grid-template-columns:1fr}.web .ygd .ygr{gap:9px;padding:3px}.web .ygd .ygr button{width:36px;height:36px;font-size:14px}.web .ygd .ygr b{width:26px}.web .mot{font-size:16.5px;padding:13px 15px}.web .pomb{font-size:13px;padding:0 10px}.web .ygd h3:empty{display:none}}

@@ -1,3 +1,6 @@
-- iPhone sürümü geldi: Safari'de açıp ana ekrana ekleyerek uygulama gibi kullanabilirsin.
-- Ayarlar'daki "Telefon ve eşitleme" bölümüyle bilgisayar ve telefonda aynı veriler.
-- Telefonda çevrimdışı çözdüklerin, internet gelince eklenir.
+- Kâğıtta gerçek deneme: 100 soruluk kitapçık, işlem boşlukları, ad, aday numarası ve A/B kitapçık kodlamalı yanıt kâğıdı.
+- 135 dakikalık sınav sayacı; son 15 ve 5 dakikada uyarır.
+- Yanıt kâğıdının fotoğrafı okunur, kodlama hataların gösterilir, sonuç rapora ve yanlış defterine işlenir.
+- Ana ekranda yüreklendirici cümleler; çalışma saatinde uzun süre soru çözmezsen bildirim.
+- Pencere kapatılınca uygulama saatin yanında çalışmayı sürdürür. Ayarlar, Bildirimler'den kapatılır.
+- Odak sayacı menüden Çalışma planı sayfasına taşındı. Açılış animasyonu yenilendi.
