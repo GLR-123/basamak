@@ -27,6 +27,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq nsis
           npm ci
+          node build/denetle.js
           bash build/derle.sh
       - if: steps.s.outputs.yeni == '1'
         env:

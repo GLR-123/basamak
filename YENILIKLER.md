@@ -1,2 +1,3 @@
+- 1.6.1'de uygulamanın açılmamasına yol açan hata giderildi.
 - Telefon bağlantısı: GitHub anahtarına yapıştırırken karışan boşluk ve fazladan karakterler kendiliğinden ayıklanır.
 - Anahtar yanlış kopyalanınca ne yapacağını söyleyen daha açık uyarı.

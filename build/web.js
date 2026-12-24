@@ -1,3 +1,4 @@
+require('./denetle.js');
 /* telefon sürümünü site/ klasörüne derler: node build/web.js */
 const fs=require('fs'),p=require('path'),{execFileSync}=require('child_process');const K=p.join(__dirname,'..'),C=p.join(K,'site'),v=require('../package.json').version;
 fs.rmSync(C,{recursive:true,force:true});fs.mkdirSync(C);const kop=(a,b=a)=>fs.cpSync(p.join(K,a),p.join(C,b),{recursive:true});
