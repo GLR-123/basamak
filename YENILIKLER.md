@@ -1,2 +1,9 @@
-- Bağlı cihazlar listesi: hangi cihaz şu an açık, en son ne zaman açıktı ve kaç soru çözdün (Ayarlar, Telefon ve eşitleme).
-- Yeni bir cihaz bağlanınca haber verilir; bu sayfa açıkken liste 20 saniyede bir yenilenir.
+- **Çerez sorular:** kâğıt kalem gerektirmeyen kısa matematik, Türkçe ve mantık soruları. Telefonda alt menüde.
+- **Soru havuzu büyüdü:** 30 yeni paragraf, yeni boşluk tamamlama, sıralama ve sözel mantık; sınava yakın sık çözülen problem tipleri, işlem adımlı çözümlerle.
+- **Adım adım anlatım:** 39 konunun hepsinde anlatım, çözümlü örnek, sen dene, mini test.
+- **Koç her şeyi biliyor:** netlerin, yanlışların, planın, puan hedefin ve açık olan sayfa. Yanıtın altında doğrudan teste götüren düğmeler çıkabilir.
+- **Puan hedefi:** tahmini puan aralığı, Mimarlık'ın 2026 tabanları ve tercih listen.
+- **Sınava kadar yolun:** hafta hafta konular, deneme takvimi ve son 7 gün.
+- **Telafi haftası ve haftalık karne.**
+- **Kitaptan soru ekle:** fotoğrafını çek, yanlış defterine girsin.
+- **Dinleyerek tekrar:** konu kartlarını sesli okur.
