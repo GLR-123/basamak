@@ -1,3 +1,5 @@
+- “Yeniden denetle” düğmesi artık hep görünür; İndir her zaman en yeni sürümü indirir.
+- Ayarlar her açıldığında ve saatte bir yeni sürüme bakılır.
 - Kâğıt testlerden QR kodları tamamen kaldırıldı.
 - Kâğıt test sayfasında Tepe'ye soru sorabilirsin: soru numarasını seç, soruyu kendisi görür.
 - Seçtiğin sorunun konusundan 2024 ve 2025 çıkmış soruların çözüm videoları aynı sayfada.
