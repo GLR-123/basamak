@@ -108,6 +108,7 @@ H('gunIndir', async () => {
 H('gunKur', async () => { if (!indirilen || !bulunan || !fs.existsSync(indirilen) || await ozetle(indirilen) !== bulunan.oz) return { hata: 'Kurulum dosyası bulunamadı. Yeniden indir.' }; if (process.platform !== 'win32') return { hata: 'Güncelleme yalnız Windows’ta kurulur.' }; otoYedek(); const c = spawn(indirilen, ['/GUNCELLE'], { detached: true, stdio: 'ignore' }); const ok = await new Promise(z => { c.once('spawn', () => z(true)); c.once('error', () => z(false)); }); if (!ok) return { hata: 'Kurulum başlatılamadı. Windows engellemiş olabilir.' }; c.unref(); cikis = true; app.quit(); });
 H('disari', u => { if (/^https:\/\//.test(u)) shell.openExternal(u); });
 H('tam', () => win.setFullScreen(!win.isFullScreen()));
+H('olcek', v => { const k = [0.9, 1, 1.1, 1.25].includes(v) ? v : 1; win.webContents.setZoomFactor(k); });
 H('tepsi', v => tepsi(!!v));
 H('goster', () => { win.show(); win.focus(); });
 H('ai', async ({ id, sistem, mesajlar }) => {

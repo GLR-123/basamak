@@ -1,9 +1,5 @@
-- Basamak açıkken simgeye yeniden basınca artık ikinci bir kopya başlamıyor, açık pencere öne geliyor.
-- Ana pencere beklenmedik biçimde kapanırsa kendini yeniler; hata kaydı yalnız bilgisayarında tutulur.
-- “Yeniden denetle” düğmesi artık hep görünür; İndir her zaman en yeni sürümü indirir.
-- Ayarlar her açıldığında ve saatte bir yeni sürüme bakılır.
-- Kâğıt testlerden QR kodları tamamen kaldırıldı.
-- Kâğıt test sayfasında Tepe'ye soru sorabilirsin: soru numarasını seç, soruyu kendisi görür.
-- Seçtiğin sorunun konusundan 2024 ve 2025 çıkmış soruların çözüm videoları aynı sayfada.
-- Sonucu gir: yanıtlarını klavyeden yaz ya da optik formun fotoğrafını yükle; net, yanlış defteri ve istatistik kendiliğinden güncellenir.
-- Koç Tepe'ye fotoğraf eklenememesi düzeltildi.
+- Sol menü gruplandı: Çalış, Takip, Destek.
+- Bütün sayfalarda başlık, genişlik ve aralıklar aynı düzene alındı; ana ekrandaki boşluklar kapandı.
+- Ayarlar bölümlere ayrıldı. Görünüm'de açık/koyu/Windows'a uy, 5 renk, yazı boyutu, dar menü ve hareketleri azaltma var.
+- Üst çubuktaki ay/güneş düğmesi koyu görünümü açıp kapatır.
+- "Koç Tepe" adı "Yapay zekâ koçu" oldu.
