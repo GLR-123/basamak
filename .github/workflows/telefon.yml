@@ -1,0 +1,27 @@
+# telefon sürümünü derler ve GitHub Pages'te yayımlar
+name: Telefon sürümü
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  yayimla:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build/web.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: p
+        uses: actions/deploy-pages@v4

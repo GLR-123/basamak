@@ -1,5 +1,3 @@
-- Sol menü gruplandı: Çalış, Takip, Destek.
-- Bütün sayfalarda başlık, genişlik ve aralıklar aynı düzene alındı; ana ekrandaki boşluklar kapandı.
-- Ayarlar bölümlere ayrıldı. Görünüm'de açık/koyu/Windows'a uy, 5 renk, yazı boyutu, dar menü ve hareketleri azaltma var.
-- Üst çubuktaki ay/güneş düğmesi koyu görünümü açıp kapatır.
-- "Koç Tepe" adı "Yapay zekâ koçu" oldu.
+- iPhone sürümü geldi: Safari'de açıp ana ekrana ekleyerek uygulama gibi kullanabilirsin.
+- Ayarlar'daki "Telefon ve eşitleme" bölümüyle bilgisayar ve telefonda aynı veriler.
+- Telefonda çevrimdışı çözdüklerin, internet gelince eklenir.

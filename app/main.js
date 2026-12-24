@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Tray, Menu, session, net, crashReporter } = require('electron');
 const crypto = require('crypto');
+const AIC = require('./js/aicagri.js');
 const path = require('path'), fs = require('fs'), { spawn } = require('child_process');
 const { DatabaseSync } = require('node:sqlite');
 let win, splash, db, tray, arka = false, cikis = false;
@@ -25,11 +26,12 @@ function dbAc() {
   CREATE TABLE IF NOT EXISTS defter(uid TEXT PRIMARY KEY, v TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS deneme(id INTEGER PRIMARY KEY, v TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS gizli(id TEXT PRIMARY KEY, v TEXT NOT NULL);`);
+  if (!db.prepare('PRAGMA table_info(cozum)').all().some(c => c.name === 'cih')) db.exec("ALTER TABLE cozum ADD COLUMN cih TEXT DEFAULT ''");
   goc();
 }
 const kvAl = k => { const r = db.prepare('SELECT v FROM kv WHERE k=?').get(k); return r ? JSON.parse(r.v) : null; };
 const kvKoy = (k, v) => db.prepare('INSERT INTO kv VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').run(k, JSON.stringify(v));
-const MODEL = { claude: 'claude-sonnet-5-6', gemini: 'gemini-flash-latest' };
+const MODEL = AIC.MODEL;
 /* 1.0'daki tek anahtarı yeni listeye taşır; çözülemezse eski kayıt yerinde kalır */
 function goc() {
   const e = kvAl('anahtar'); if (!e) return;
@@ -59,8 +61,8 @@ app.on('before-quit', () => { cikis = true; });
 app.on('window-all-closed', () => { try { db.close(); } catch {} app.quit(); });
 const H = (n, f) => ipcMain.handle(n, async (e, ...a) => { if (e.sender !== win.webContents) throw new Error('yetkisiz'); return f(...a); });
 H('yukle', () => ({ kv: Object.fromEntries(db.prepare('SELECT k,v FROM kv').all().filter(r => r.k !== 'anahtar').map(r => [r.k, JSON.parse(r.v)])), cozum: db.prepare('SELECT * FROM cozum ORDER BY id').all().map(r => ({ ...r })), defter: db.prepare('SELECT v FROM defter').all().map(r => JSON.parse(r.v)), deneme: db.prepare('SELECT v FROM deneme ORDER BY id').all().map(r => JSON.parse(r.v)), surum: app.getVersion() }));
-H('put', (k, v) => { if (['anahtar', 'aiList', 'aiAktif'].includes(k)) return; db.prepare('INSERT INTO kv VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').run(k, JSON.stringify(v)); });
-H('cozum', L => { const s = db.prepare('INSERT INTO cozum(ts,gun,topic,pid,uid,lv,ok,ms,ipucu,mode,err) VALUES(?,?,?,?,?,?,?,?,?,?,?)'); db.exec('BEGIN'); try { for (const a of L) s.run(a.ts, a.gun, a.topic, a.pid || '', a.uid, a.lv || 0, a.ok, Math.round(a.ms || 0), a.ipucu ? 1 : 0, a.mode || '', a.err || ''); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } });
+H('put', (k, v) => { if (['anahtar', 'aiList', 'aiAktif', 'esDepo'].includes(k)) return; db.prepare('INSERT INTO kv VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').run(k, JSON.stringify(v)); });
+H('cozum', L => { const s = db.prepare('INSERT INTO cozum(ts,gun,topic,pid,uid,lv,ok,ms,ipucu,mode,err,cih) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)'); db.exec('BEGIN'); try { for (const a of L) s.run(a.ts, a.gun, a.topic, a.pid || '', a.uid, a.lv || 0, a.ok, Math.round(a.ms || 0), a.ipucu ? 1 : 0, a.mode || '', a.err || '', a.cih || ''); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } });
 H('defter', w => { db.prepare('INSERT INTO defter VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET v=excluded.v').run(w.uid, JSON.stringify(w)); });
 H('defterSil', u => { db.prepare('DELETE FROM defter WHERE uid=?').run(u); });
 H('deneme', d => { db.prepare('INSERT INTO deneme(v) VALUES(?)').run(JSON.stringify(d)); });
@@ -113,25 +115,14 @@ H('tepsi', v => tepsi(!!v));
 H('goster', () => { win.show(); win.focus(); });
 H('ai', async ({ id, sistem, mesajlar }) => {
   const L = kvAl('aiList') || [], z = L.find(x => x.id === (id || kvAl('aiAktif'))) || L[0]; if (!z) return { hata: 'Önce Ayarlar’dan bir yapay zekâ ekle.' };
-  const saglayici = z.sag, model = z.model, kim = { ad: z.ad, model }, r = db.prepare('SELECT v FROM gizli WHERE id=?').get(z.id);
+  const kim = { ad: z.ad, model: z.model }, r = db.prepare('SELECT v FROM gizli WHERE id=?').get(z.id);
   let key; try { key = safeStorage.decryptString(Buffer.from(JSON.parse(r.v), 'base64')); } catch { return { kim, hata: 'Kayıtlı anahtar bu bilgisayarda açılamadı. Ayarlar’dan silip yeniden ekle.' }; }
-  const ctl = AbortSignal.timeout(90000), G = saglayici === 'gemini';
-  const sor = async md => {
-    const c = G ? mesajlar.map(m => ({ role: m.rol === 'ai' ? 'model' : 'user', parts: [...(m.ek ? [{ inline_data: { mime_type: m.ek.mime, data: m.ek.data } }] : []), { text: m.t }] }))
-      : mesajlar.map(m => ({ role: m.rol === 'ai' ? 'assistant' : 'user', content: [...(m.ek ? [{ type: m.ek.mime === 'application/pdf' ? 'document' : 'image', source: { type: 'base64', media_type: m.ek.mime, data: m.ek.data } }] : []), { type: 'text', text: m.t }] }));
-    const res = G ? await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:generateContent`, { method: 'POST', signal: ctl, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sistem }] }, contents: c }) })
-      : await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: ctl, headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: md, max_tokens: 4000, system: sistem, messages: c }) });
-    let j = null; try { j = await res.json(); } catch (e) { if (e.name === 'TimeoutError') throw e; } return { st: res.ok && !j ? 502 : res.status, j };
-  };
-  try {
-    /* yoğunlukta (5xx) aynı modeli bekleyip yeniden dene; Gemini'de sonra aynı anahtarla yedek modellere geç */
-    const yedek = G ? [...new Set([model, 'gemini-flash-lite-latest', 'gemini-3.5-flash'])] : [model]; let ilk = null;
-    for (const md of yedek) {
-      let c; for (const bek of md === model ? [0, 1500, 4000] : [0]) { if (bek) await new Promise(z => setTimeout(z, bek)); c = await sor(md); if (c.st < 500) break; }
-      if (c.st === 200) { const t = G ? (c.j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') : (c.j.content || []).filter(p => p.type === 'text').map(p => p.text).join(''); return { kim: { ad: z.ad, model: md }, t: t || 'Yanıt boş geldi, soruyu yeniden gönder.' }; }
-      ilk ||= c; if (c.st < 500 && c.st !== 429 && md === model) break;
-    }
-    if (ilk.st >= 500) return { kim, hata: `${G ? 'Google' : 'Anthropic'} sunucuları şu an çok yoğun. ${G ? 'Yedek modeller de yanıt vermedi. ' : ''}Sorun anahtarında değil; birkaç dakika sonra yeniden gönder.` };
-    const m = { 400: 'İstek kabul edilmedi', 401: 'API anahtarı geçersiz', 403: 'Bu anahtarın yetkisi yok', 404: 'Model adı bulunamadı; Ayarlar’dan model adını kontrol et', 429: 'Kullanım sınırına ulaşıldı, biraz sonra yeniden dene' }[ilk.st] || `Sunucu hatası (${ilk.st})`; return { kim, hata: m + (ilk.j?.error?.message && ilk.st !== 429 ? ` – ${ilk.j.error.message}` : '') };
-  } catch (e) { return { kim, hata: e.name === 'TimeoutError' ? 'Yanıt 90 saniyede gelmedi, yeniden dene.' : 'İnternete ulaşılamadı. Bağlantını kontrol et; uygulamanın geri kalanı çevrimdışı çalışır.' }; }
+  return AIC.cagir({ sag: z.sag, ad: z.ad, model: z.model, key, sistem, mesajlar });
 });
+/* --- telefonla eşitleme: anahtar şifreli saklanır, arayüze yalnız bağlantı kodu istenince verilir --- */
+const esAl = () => { const d = kvAl('esDepo'), r = db.prepare("SELECT v FROM gizli WHERE id='esitleme'").get(); if (!d || !r) return null; try { return { depo: d, token: safeStorage.decryptString(Buffer.from(JSON.parse(r.v), 'base64')) }; } catch { return null; } };
+H('esBilgi', () => ({ depo: esAl()?.depo || '' }));
+H('esAyarla', ({ depo, token }) => { if (!/^[\w.-]+\/[\w.-]+$/.test(depo)) return { hata: 'Depo adını kullanıcı/depo biçiminde yaz.' }; if (!/^[\w-]{20,}$/.test(token)) return { hata: 'GitHub anahtarı geçersiz görünüyor.' }; if (!safeStorage.isEncryptionAvailable()) return { hata: 'Bu bilgisayarda şifreli saklama kullanılamıyor.' }; db.prepare("INSERT INTO gizli VALUES('esitleme',?) ON CONFLICT(id) DO UPDATE SET v=excluded.v").run(JSON.stringify(safeStorage.encryptString(token).toString('base64'))); kvKoy('esDepo', depo); return { ok: 1 }; });
+H('esKaldir', () => { db.prepare("DELETE FROM gizli WHERE id='esitleme'").run(); db.prepare("DELETE FROM kv WHERE k='esDepo'").run(); });
+H('esKod', () => { const a = esAl(); return a && `BSMK1|${a.depo}|${a.token}`; });
+H('esIstek', q => { const a = esAl(); return a ? AIC.depo(a, q) : { st: 401 }; });

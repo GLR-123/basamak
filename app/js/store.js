@@ -1,6 +1,6 @@
 /* Durum, öğrenme mantığı ve plan */
 const DAY=864e5,pad=n=>String(n).padStart(2,'0');const gunS=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const gunD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};const ekle=(s,n)=>{const d=gunD(s);d.setDate(d.getDate()+n);return gunS(d)};const fark=(a,b)=>Math.round((gunD(b)-gunD(a))/DAY);
-const API=window.api||(()=>{const f=async()=>null;return new Proxy({yukle:async()=>({kv:{},cozum:[],defter:[],deneme:[],surum:'önizleme'})},{get:(t,k)=>t[k]||f})})();
+let API=window.api||(()=>{const f=async()=>null;return new Proxy({yukle:async()=>({kv:{},cozum:[],defter:[],deneme:[],surum:'önizleme'})},{get:(t,k)=>t[k]||f})})();
 const S={kv:{},cz:[],df:{},dn:[],surum:'',anahtar:false};
 const VARS={ad:'Emre',sinav:'2027-07-18',hedefSoru:40,hedefNet:70,uni:'',bolum:'',puan:'SAY',mod:'acik',renk:'mavi',olcek:1,menu:'genis',sakin:false,basla:gunS(),musait:[120,120,120,120,120,180,0],saat:['18:00','18:00','18:00','18:00','18:00','14:00','14:00'],olay:[],bildirim:true,bildirimSaat:'19:30',arka:false,ses:false,kurulum:false};
 const A=()=>S.kv.ayar;const put=(k,v)=>{S.kv[k]=v;return API.put(k,v)};const ayar=o=>put('ayar',{...A(),...o});

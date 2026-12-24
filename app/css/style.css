@@ -122,3 +122,6 @@ dl{margin:0}dt{color:var(--mur2);font-size:13.500px}dd{margin:0;font-weight:650;
 .tmk button.on,.rnk button.on{border-color:var(--cam)}.kocy .btn{padding-inline:10px}
 @media(max-height:660px){.nb{height:30px;font-size:14px}.nbb{font-size:0;padding:0;height:1px;background:var(--cz);margin:5px 12px}.marka .logo{width:30px;height:30px}.marka b{font-size:21px}.yan{padding-top:12px}.pomb{height:34px}.yalt{gap:8px;padding-top:9px}}
 @media(min-width:1001px) and (max-width:1180px){.evg>*,.evg .gorev,.evg .hdf,.evg .koc{grid-column:span 6}.evg .kbn,.evg .kbt,.evg .tamg{grid-column:span 12}.ksy{grid-template-columns:220px minmax(0,1fr)}.hdf{grid-template-columns:130px 1fr;column-gap:16px}.halka{width:130px}.iki.kon{grid-template-columns:1fr}}
+
+.esk{background:#fff;border-radius:14px;padding:4px;width:300px;max-width:100%}.esk svg{display:block;width:100%;height:auto}.esr.kot{color:var(--pem)}.don3 .ic{animation:dn 1s linear infinite}@keyframes dn{to{transform:rotate(360deg)}}.acl{display:grid;place-items:center;height:100vh;grid-column:1/-1;color:var(--mur2)}.kis2.adm li{line-height:1.6}
+.kurs .marka{color:#fff}
