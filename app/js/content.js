@@ -6,7 +6,7 @@ sk:['Sayı ve kesir problemleri','prob',4],ys:['Yaş problemleri','prob',1],ih:[
 ac:['Açılar','geo',.7],uc:['Üçgenler','geo',1.5],dg:['Dörtgenler','geo',1.2],cg:['Çokgenler','geo',.8],cd:['Çember ve daire','geo',1.1],ag:['Analitik geometri','geo',1],kc:['Katı cisimler','geo',1],
 sa:['Sözcükte anlam','tr',4],cu:['Cümlede anlam','tr',13],ky:['Kesin yargı','tr',3],pr:['Paragraf','tr',13],pt:['Paragraf tamamlama','tr',3],cs:['Cümle sıralama','tr',3],ab:['Anlatım bütünlüğü','tr',3],sz:['Sözel mantık','tr',8]};
 D.T={};for(const k in T)D.T[k]={id:k,n:T[k][0],g:T[k][1],w:T[k][2]};
-D.pat={};D.cer={};for(const p of D.patterns){if(p.cer){(D.cer[p.topic]=D.cer[p.topic]||[]).push(p);continue}(D.pat[p.topic]=D.pat[p.topic]||[]).push(p)}
+D.pat={};D.cer={};for(const p of D.patterns){if(p.kamp)continue;if(p.cer){(D.cer[p.topic]=D.cer[p.topic]||[]).push(p);continue}(D.pat[p.topic]=D.pat[p.topic]||[]).push(p)}
 /* Konu notları: [özet], [formül], tuzak, kısa yol, ÖSYM neyi değiştirir */
 const N={
 tk:[['Rakam 0–9 arasındaki on semboldür; doğal sayı 0’dan, sayma sayısı 1’den başlar.','Tek × tek = tek; çarpanlardan biri çiftse sonuç çifttir.','2, tek çift asal sayıdır; 1 asal değildir.'],['\\text{Terim sayısı}=\\dfrac{\\text{son}-\\text{ilk}}{\\text{artış}}+1','1+2+\\cdots+n=\\dfrac{n(n+1)}{2}','n!=n\\cdot(n-1)!'],'“Farklı”, “pozitif”, “rakam” gibi sözcükleri atlamak cevabı değiştirir.','Tek-çift sorularında tek yerine 1, çift yerine 0 yaz ve şıkları hesapla.','Aynı kalıpta “en çok” ile “en az” yer değiştirir; sayıların farklı olma koşulu eklenir ya da kaldırılır.'],
