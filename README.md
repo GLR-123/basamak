@@ -1,4 +1,4 @@
-# Basamak
+# Etap DGS
 
 DGS'ye hazırlık için Windows uygulaması. Kurulum dosyası [Releases](../../releases/latest) sayfasında.
 

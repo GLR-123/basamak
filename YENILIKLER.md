@@ -1,1 +1,3 @@
-- **Koça konuşarak sor.** Yapay zekâ koçunda "Konuş" düğmesine bas, sorunu söyle, "Bitir ve gönder"e bas. Söylediğin yazıya çevrilip kendiliğinden gönderilir. Ana ekranda da "Sesle sor" düğmesi var. Gemini anahtarı gerekir.
+- **Yeni ad: Etap DGS.** Uygulamanın adı değişti; ilerlemen, yanlış defterin ve ayarların olduğu gibi duruyor.
+- **Yeni logo ve açılış.** Yeşil logo gitti, mavi logo geldi. Açılışta top üç etabı geçip hedefe ulaşıyor.
+- Masaüstündeki ve Başlat menüsündeki kısayol da yeni adıyla gelir.

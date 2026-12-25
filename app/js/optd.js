@@ -6,7 +6,7 @@ ad:(k,h)=>[24+k*4.4,YA+h*p],no:(k,r)=>[121+k*5,YA+r*p],kit:k=>[172+k*9,YA],soru:
 satir:[...Array.from({length:29},(_,i)=>[YA+i*p,114]),...Array.from({length:25},(_,i)=>[YB+i*p,102])]};
 G.svg=d=>{let s=`<svg class="optd" viewBox="0 0 210 297">`;const R=(x,y,w,h,c='sy')=>s+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" class="${c}"/>`,T=(x,y,t,c='')=>s+=`<text x="${x}" y="${y}" class="${c}">${t}</text>`,B=([x,y],t,r)=>{s+=`<circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+.8}" class="h">${t}</text>`};
 for(const[x,y]of G.M)R(x,y,7,7);s+=`<rect x="${G.bar[0]}" y="${G.bar[1]}" width="${G.bar[2]}" height="${G.bar[3]}" class="sy"/>`;for(const[y,m]of G.satir){R(14,y,5,1.5);R(196,y,5,1.5);R(m,y,3,1.5)}
-T(105,19,'YANIT KÂĞIDI','bs');T(105,24.5,'Basamak DGS deneme sınavı','al');
+T(105,19,'YANIT KÂĞIDI','bs');T(105,24.5,'Etap DGS deneme sınavı','al');
 T(24,31,'Adı soyadı','et');s+=`<line x1="43" y1="31.500" x2="108" y2="31.500"/>`;T(121,31,'İmza','et');s+=`<line x1="130" y1="31.500" x2="186" y2="31.500"/>`;
 T(65.8,38,'ADI SOYADI','bk');T(138.5,38,'ADAY NUMARASI','bk');T(176.5,38,'KİTAPÇIK','bk');
 for(let k=0;k<G.AD;k++){const[x]=G.ad(k,0);R(x,43.5,4.4,5.5,'ku');for(let h=0;h<29;h++)B(G.ad(k,h),HF[h],1.55)}for(let k=0;k<G.NO;k++){const[x]=G.no(k,0);R(x,43.5,5,5.5,'ku');for(let r=0;r<10;r++)B(G.no(k,r),r,1.65)}B(G.kit(0),'A',1.65);B(G.kit(1),'B',1.65);
