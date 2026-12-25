@@ -1,7 +1,7 @@
 {
   "name": "basamak",
   "productName": "Basamak",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "DGS'ye özel çalışma uygulaması",
   "author": "Basamak",
   "main": "app/main.js",

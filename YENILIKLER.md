@@ -1,3 +1,1 @@
-- **Yeni ad: Etap DGS.** Uygulamanın adı değişti; ilerlemen, yanlış defterin ve ayarların olduğu gibi duruyor.
-- **Yeni logo ve açılış.** Yeşil logo gitti, mavi logo geldi. Açılışta top üç etabı geçip hedefe ulaşıyor.
-- Masaüstündeki ve Başlat menüsündeki kısayol da yeni adıyla gelir.
+- **Yeni paragraflar.** Paragraf için 28 yeni metinden 84 soru, paragraf tamamlama için 14 yeni soru eklendi.
