@@ -1,5 +1,1 @@
-- **Menü sadeleşti.** 15 başlık yerine 9 başlık var. Hiçbir bölüm kalkmadı; yakın olanlar aynı sayfada sekme oldu. Son düzlük, Hız ve tuzak ve Çıkmış sorular artık "Soru çöz" içinde.
-- **Bugünü başlat.** Ana ekrandaki tek düğme o günün işlerini sırayla açar. Biri bitince sıradakine geçersin.
-- **Çözme taktikleri.** Paragraf, paragraf tamamlama, cümle sıralama, anlatım bütünlüğü ve kesin yargı konularında, 16 soru tipi için önce nereye bakacağın, taktiğin ne zaman yanılttığı ve kısa bir örnek var. Yanlış yaptığın soruda o tipin taktiği çözümün başında çıkar.
-- **Hocaların soruları.** Son düzlük sayfasının altında. YouTube bağlantısını yapıştırınca Gemini soruları yazıya geçirir; ekran görüntüsünden de soru alabilirsin. Bu sorular yalnız senin cihazlarında durur. Video okuma ilk kez gerçek anahtarla kullanılacak, sorun çıkarsa yaz.
-- **Yeni sorular.** Paragraf, kesin yargı ve paragraf tamamlama için yeni metin ve cümleler eklendi.
+- **Hazır video listesi.** Son düzlük sayfasında "Videodan al" düğmesine basınca Gerçel Matematik'in "Her sene çıkan 10 soru" videosu ve benzerleri hazır geliyor. Bağlantı aramadan seçersin, Gemini soruları sırayla yazıya geçirir.
