@@ -13,7 +13,7 @@ pr:[
 {k:'ana',ad:'Ana düşünce',ks:/ana düşünce|asıl anlat/,kk:'“Asıl anlatılmak istenen”, “vurgulanan”, “ana düşünce”',b:'Önce son iki cümleyi oku.',
 a:['Son iki cümleyi kendi sözünle tek cümleye indir.','Şıklarda bu cümleye en yakın olanı bul.','Son cümle bir benzetme ya da örnekse “oysa, ama, kısacası, demek ki” sözünden sonraki cümleye bak.','İlk cümleyle karşılaştır. İkisi aynı yeri gösteriyorsa işaretle.'],
 y:'Parça görüşünü başta söyleyip sonra örnekliyorsa son cümle yalnızca ayrıntıdır. O zaman ilk cümleye dön.',
-o:'Bu uygulamadaki 44 parça tek tek okundu: 26’sında son cümle, 39’unda son iki cümle ana düşünceyi buldurdu. Kalan 5’inde cevap baştaki ya da ortadaki cümledeydi. ÖSYM’nin parçalarında oran farklı olabilir.',
+o:'Bu uygulamadan 44 parça tek tek okundu: 26’sında son cümle, 39’unda son iki cümle ana düşünceyi buldurdu. Kalan 5’inde cevap baştaki ya da ortadaki cümledeydi. ÖSYM’nin parçalarında oran farklı olabilir.',
 p:'Yeni bir dile başlayanlar önce kalın bir dil bilgisi kitabı alır. Kitap birkaç hafta sonra rafa kalkar. <mark>Oysa çocuklar kuralı bilmeden konuşur, yanlış yapa yapa doğruyu bulur. Dil, kuralı ezberlendikçe değil, kullanıldıkça öğrenilir.</mark>',s:'Asıl anlatılmak istenen nedir?',c:'Bir dil, konuşularak öğrenilir. İlk iki cümleyi okumadan da bulunur.'},
 {k:'degin',ad:'Değinilmeyen',ks:/değinilme/,kk:'“Hangisine değinilmemiştir?”',b:'Önce şıkları oku, parçayı sonra tara.',
 a:['Her şıktan bir anahtar sözcük seç.','Parçayı okurken karşılığını bulduğun şıkkın üstünü çiz.','Dört şık silinince dur; kalan cevaptır.'],
