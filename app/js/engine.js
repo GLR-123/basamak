@@ -26,7 +26,7 @@
     for (let t = 0; t < 400; t++) {
       let q; q = p.fn(r); if (!q) continue;
       if (q.opts) { // hazır şıklı
-        if (new Set(q.opts).size !== q.opts.length) continue;
+        if (new Set(q.opts).size !== q.opts.length || q.opts.some((x) => typeof x !== 'string' || !x.trim())) continue;
         let o = q.opts.map((s, i) => ({ s, w: q.why && q.why[i], a: i === q.ans })); if (!q.fix) o = r.sh(o);
         return fin(p, seed, q, o);
       }
