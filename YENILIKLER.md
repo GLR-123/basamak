@@ -1,8 +1,5 @@
-- **Soru havuzu büyüdü:** 415 yeni soru tipi. Sayısal mantık, grafik ve tablo, problemler, geometri, paragraf, cümle ve sözel mantık.
-- **Son düzlük:** sınava 45, 30, 20, 10 gün ve son hafta kala çözülecek 25 hazır set. Sorular, kamp videolarının düzeninde bu uygulama için yazıldı.
-- **Tuzaklar:** en çok hangi tuzağa düştüğünü bulan ve oradan soru getiren test.
-- **Hız:** soru başına süren, bu hızla kaç soruya yetişeceğin ve en yavaş konuların.
-- **Soruyu bildir:** hatalı bir soru görürsen çözümün altından bildir, defterinden çıksın.
-- **Denemeler çeşitlendi:** sözel mantıkta masa düzeni, program, kurul, atölye, dil ve bina soruları da geliyor.
-- **Eski Türkçe soruları düzeltildi:** doğru şık çoğu kez en uzun şıktı, artık uzunluk ele vermiyor.
-- Telefonda taşan tablolar ve birkaç yazım kusuru giderildi.
+- **Menü sadeleşti.** 15 başlık yerine 9 başlık var. Hiçbir bölüm kalkmadı; yakın olanlar aynı sayfada sekme oldu. Son düzlük, Hız ve tuzak ve Çıkmış sorular artık "Soru çöz" içinde.
+- **Bugünü başlat.** Ana ekrandaki tek düğme o günün işlerini sırayla açar. Biri bitince sıradakine geçersin.
+- **Çözme taktikleri.** Paragraf, paragraf tamamlama, cümle sıralama, anlatım bütünlüğü ve kesin yargı konularında, 14 soru tipi için önce nereye bakacağın, taktiğin ne zaman yanılttığı ve kısa bir örnek var. Yanlış yaptığın soruda o tipin taktiği çözümün başında çıkar.
+- **Hocaların soruları.** Son düzlük sayfasının altında. YouTube bağlantısını yapıştırınca Gemini soruları yazıya geçirir; ekran görüntüsünden de soru alabilirsin. Bu sorular yalnız senin cihazlarında durur. Video okuma ilk kez gerçek anahtarla kullanılacak, sorun çıkarsa yaz.
+- **Yeni sorular.** Paragraf, kesin yargı ve paragraf tamamlama için yeni metin ve cümleler eklendi.
