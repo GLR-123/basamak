@@ -1,9 +1,8 @@
-- **Çerez sorular:** kâğıt kalem gerektirmeyen kısa matematik, Türkçe ve mantık soruları. Telefonda alt menüde.
-- **Soru havuzu büyüdü:** 30 yeni paragraf, yeni boşluk tamamlama, sıralama ve sözel mantık; sınava yakın sık çözülen problem tipleri, işlem adımlı çözümlerle.
-- **Adım adım anlatım:** 39 konunun hepsinde anlatım, çözümlü örnek, sen dene, mini test.
-- **Koç her şeyi biliyor:** netlerin, yanlışların, planın, puan hedefin ve açık olan sayfa. Yanıtın altında doğrudan teste götüren düğmeler çıkabilir.
-- **Puan hedefi:** tahmini puan aralığı, Mimarlık'ın 2026 tabanları ve tercih listen.
-- **Sınava kadar yolun:** hafta hafta konular, deneme takvimi ve son 7 gün.
-- **Telafi haftası ve haftalık karne.**
-- **Kitaptan soru ekle:** fotoğrafını çek, yanlış defterine girsin.
-- **Dinleyerek tekrar:** konu kartlarını sesli okur.
+- **Soru havuzu büyüdü:** 415 yeni soru tipi. Sayısal mantık, grafik ve tablo, problemler, geometri, paragraf, cümle ve sözel mantık.
+- **Son düzlük:** sınava 45, 30, 20, 10 gün ve son hafta kala çözülecek 25 hazır set. Sorular, kamp videolarının düzeninde bu uygulama için yazıldı.
+- **Tuzaklar:** en çok hangi tuzağa düştüğünü bulan ve oradan soru getiren test.
+- **Hız:** soru başına süren, bu hızla kaç soruya yetişeceğin ve en yavaş konuların.
+- **Soruyu bildir:** hatalı bir soru görürsen çözümün altından bildir, defterinden çıksın.
+- **Denemeler çeşitlendi:** sözel mantıkta masa düzeni, program, kurul, atölye, dil ve bina soruları da geliyor.
+- **Eski Türkçe soruları düzeltildi:** doğru şık çoğu kez en uzun şıktı, artık uzunluk ele vermiyor.
+- Telefonda taşan tablolar ve birkaç yazım kusuru giderildi.

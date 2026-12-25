@@ -148,3 +148,4 @@ dl{margin:0}dt{color:var(--mur2);font-size:13.500px}dd{margin:0;font-weight:650;
 .hzb{display:flex;align-items:baseline;gap:10px}.hzb b{font:700 34px/1.1 Bric}.hzb span{color:var(--mur2)}.tzg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tzg .btn{margin-top:auto;align-self:flex-start}.tzl{max-height:50vh;overflow:auto}@media(max-width:1180px){.tzg{grid-template-columns:1fr 1fr}}@media(max-width:760px){.tzg{grid-template-columns:1fr}}
 /* telefonda geniş tablolar sığsın */
 @media(max-width:480px){.qt th:nth-last-child(n+5),.qt th:nth-last-child(n+5)~th{padding:7px 4px;font-size:12px}.qt th:nth-last-child(n+5)~th{letter-spacing:-.01em}}
+.par+.par{margin-top:10px}
