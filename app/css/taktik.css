@@ -1,0 +1,8 @@
+/* Çözme taktikleri */
+.tkk{gap:0}.tkk>div:first-child{margin-bottom:10px}
+.tkd{border-top:1px solid var(--cz)}.tkd summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:200px 1fr 18px;gap:4px 16px;align-items:center;padding:13px 0}.tkd summary::-webkit-details-marker{display:none}.tkd summary::after{content:"";width:8px;height:8px;border:solid var(--mur2);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}.tkd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.tkd summary b{font-weight:650}.tkd summary span{color:var(--mur2)}.tkd summary:hover b{color:var(--cam)}
+.tkd>:not(summary){margin:0 0 12px;max-width:760px}.tko{padding-left:22px}.tko li{margin:6px 0;line-height:1.6}.tko li::marker{font-weight:700;color:var(--cam)}
+.tkr{background:var(--yuz2);border-radius:12px;padding:12px 15px;line-height:1.65}.tkr p{margin:0}.tkr p+p{margin-top:8px}.tkr mark{background:var(--saz);color:inherit;border-radius:4px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tkc{background:var(--saz);border-radius:12px;padding:10px 14px;margin-top:10px}
+@media(max-width:760px){.tkd summary{grid-template-columns:1fr 18px}.tkd summary span{grid-column:1;grid-row:2}.tkd summary::after{grid-column:2;grid-row:1/3}}
