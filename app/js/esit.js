@@ -1,7 +1,7 @@
 /* Eşitleme: her cihaz gizli depoda yalnız kendi klasörüne yazar, ötekilerin klasörünü okuyup birleştirir.
    Çözülen sorular ve denemeler toplanır; ayar, defter, plan gibi kayıtlarda en son değişen kazanır; XP ve süre cihazların toplamıdır. */
 const ES={ac:false,d:null,cal:false,hata:'',son:0};
-const ES_YEREL=new Set(['mod','renk','olcek','menu','sakin','arka','tema','bildirim','acilis']);
+const ES_YEREL=new Set(['mod','renk','yan','olcek','menu','sakin','arka','tema','bildirim','acilis']);
 const ES_MAP=['fav','konu','net','rozet','hk','plan','ayar','hedef','ders','bildir'];
 const esStr=v=>JSON.stringify(v),esH=s=>hsh(s)+'.'+s.length,esG=()=>gunS();
 /* yerel durumu yollara aç: yol -> değer */

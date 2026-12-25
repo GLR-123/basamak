@@ -1,1 +1,2 @@
-- **Yeni paragraflar.** Paragraf için 28 yeni metinden 84 soru, paragraf tamamlama için 14 yeni soru eklendi.
+- **Sol menünün rengi.** Ayarlar > Görünüm'de sol menü için temadan ayrı bir renk seçebilirsin: mavi, lacivert, turkuaz, yeşil, mor veya grafit.
+- **Uygulama simgesi.** Masaüstünde, Başlat menüsünde ve görev çubuğunda eski simgenin kalması düzeltildi.

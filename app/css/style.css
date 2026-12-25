@@ -153,3 +153,10 @@ dl{margin:0}dt{color:var(--mur2);font-size:13.500px}dd{margin:0;font-weight:650;
 .skm{max-width:1280px;margin:0 auto 18px;display:flex;gap:4px;border-bottom:1px solid var(--cz);overflow-x:auto;scrollbar-width:none}.skm button{flex:none;padding:8px 14px 10px;font-weight:550;color:var(--mur2);border-bottom:2.500px solid transparent;margin-bottom:-1px}.skm button:hover{color:var(--mur)}.skm .on{color:var(--mav);border-color:var(--mav)}
 .syf>.devam{padding:14px 18px}.syf>.devam b{font-size:16px}
 .aigb .btn.ikin[data-do="ekAc"]{margin-right:auto}.aigb .ana{margin-left:0}.sesz{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;min-height:40px}.sesz>i{width:10px;height:10px;border-radius:50%;background:#CF2F5C;animation:sesn 1.2s infinite}.sesz span{font-variant-numeric:tabular-nums}@keyframes sesn{50%{opacity:.25}}@media(max-width:600px){.aigb{flex-wrap:wrap}.sesz{order:-1;flex:1 1 100%}.aigb .kyt{flex:1}#mik{flex:1 1 100%}}
+
+/* sol menünün rengi: temadan bağımsız, her iki görünümde de aynı koyu zemin */
+[data-yan=mavi],[data-yr=mavi]{--yb:oklch(.45 .18 262);--yh:262}[data-yan=lacivert],[data-yr=lacivert]{--yb:oklch(.28 .085 264);--yh:264}[data-yan=turkuaz],[data-yr=turkuaz]{--yb:oklch(.43 .085 215);--yh:215}[data-yan=yesil],[data-yr=yesil]{--yb:oklch(.4 .075 165);--yh:165}[data-yan=mor],[data-yr=mor]{--yb:oklch(.42 .16 298);--yh:298}[data-yan=grafit],[data-yr=grafit]{--yb:oklch(.3 .015 262);--yh:262}
+[data-yan] .yan{--yuz:var(--yb);--yuz2:rgb(255 255 255/.1);--mur:#fff;--mur2:oklch(.93 .025 var(--yh));--cz:rgb(255 255 255/.2);--camz:#fff;--cam:var(--yb);--gri:rgb(255 255 255/.4);border-right-color:transparent}
+[data-yan] .yan .logo{box-shadow:0 0 0 1.5px rgb(255 255 255/.55);border-radius:28%}[data-yan] .m1{background:var(--yb);border-color:transparent}[data-yan] .m1 u{background:rgb(255 255 255/.3)}[data-yan] .m1 u:first-child{background:#fff}
+.rnk i[data-yr]{background:var(--yb)}.rnk i.yrt{background:var(--yuz);box-shadow:inset 0 0 0 2px var(--gri)}
+[data-tema=koyu] .rnk i[data-yr]{box-shadow:0 0 0 1.5px var(--gri)}

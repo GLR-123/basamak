@@ -71,20 +71,36 @@ FunctionEnd
   Abort
   devam:
 !macroend
+; Windows simgeleri dosya yoluna göre önbellekte tutar; Basamak.exe'nin adı değişmediği için kısayollar eski simgede kalıyordu.
+; Simge bu yüzden ayrı bir dosyadan gösterilir. Simge yeniden değişirse bu dosyanın adı da değişmeli.
+!define SIMGE "$INSTDIR\etap-dgs.ico"
+!macro KISAYOL YOL
+  CreateShortCut "${YOL}" "$INSTDIR\Basamak.exe" "" "${SIMGE}" 0
+  WinShell::SetLnkAUMI "${YOL}" "com.basamak.dgs"
+!macroend
+; görev çubuğuna sabitlenmiş kısayol varsa simgesini yeniler; yoksa eklemez
+!macro SABIT AD_
+  ${If} ${FileExists} "${GOREV}\${AD_}.lnk"
+    !insertmacro KISAYOL "${GOREV}\${AD_}.lnk"
+  ${EndIf}
+!macroend
+!define GOREV "$APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"
 Section "Etap DGS" ANA
   SectionIn RO
   !insertmacro KAPAT
   SetOutPath "$INSTDIR"
   File /r "..\dist\win-unpacked\*.*"
+  File "/oname=etap-dgs.ico" "icon.ico"
   WriteUninstaller "$INSTDIR\Basamak Kaldır.exe"
   Delete "$SMPROGRAMS\Basamak.lnk"
-  CreateShortCut "$SMPROGRAMS\Etap DGS.lnk" "$INSTDIR\Basamak.exe"
-  WinShell::SetLnkAUMI "$SMPROGRAMS\Etap DGS.lnk" "com.basamak.dgs"
+  !insertmacro KISAYOL "$SMPROGRAMS\Etap DGS.lnk"
+  !insertmacro SABIT "Basamak"
+  !insertmacro SABIT "Etap DGS"
   WriteRegStr HKCU "Software\Basamak" "Klasor" "$INSTDIR"
   WriteRegStr HKCU "${REG}" "DisplayName" "Etap DGS"
   WriteRegStr HKCU "${REG}" "DisplayVersion" "${SURUM}"
   WriteRegStr HKCU "${REG}" "Publisher" "Etap DGS"
-  WriteRegStr HKCU "${REG}" "DisplayIcon" "$INSTDIR\Basamak.exe"
+  WriteRegStr HKCU "${REG}" "DisplayIcon" "${SIMGE}"
   WriteRegStr HKCU "${REG}" "UninstallString" '"$INSTDIR\Basamak Kaldır.exe"'
   WriteRegDWORD HKCU "${REG}" "EstimatedSize" 320000
   WriteRegDWORD HKCU "${REG}" "NoModify" 1
@@ -97,11 +113,12 @@ Section "Masaüstü kısayolu" MASA
   IfFileExists "$DESKTOP\Etap DGS.lnk" 0 masason
   masakoy:
   Delete "$DESKTOP\Basamak.lnk"
-  CreateShortCut "$DESKTOP\Etap DGS.lnk" "$INSTDIR\Basamak.exe"
-  WinShell::SetLnkAUMI "$DESKTOP\Etap DGS.lnk" "com.basamak.dgs"
+  !insertmacro KISAYOL "$DESKTOP\Etap DGS.lnk"
   masason:
 SectionEnd
 Function .onInstSuccess
+  ; SHCNE_ASSOCCHANGED: Windows simgeleri yeniden okusun
+  System::Call "shell32::SHChangeNotify(i 0x08000000, i 0x1000, p 0, p 0)"
   ${If} $GUNC = 1
     Banner::destroy
     Exec '"$INSTDIR\Basamak.exe"'
@@ -119,6 +136,7 @@ Section "Uninstall"
   Delete "$SMPROGRAMS\Etap DGS.lnk"
   ; yalnızca kurulan dosyalar silinir; başka bir klasöre kurulduysa oradaki diğer dosyalara dokunulmaz
   !include "silinecek.nsh"
+  Delete "$INSTDIR\etap-dgs.ico"
   Delete "$INSTDIR\Basamak Kaldır.exe"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "${REG}"
