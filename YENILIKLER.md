@@ -1,1 +1,1 @@
-- **Hazır video listesi.** Son düzlük sayfasında "Videodan al" düğmesine basınca Gerçel Matematik'in "Her sene çıkan 10 soru" videosu ve benzerleri hazır geliyor. Bağlantı aramadan seçersin, Gemini soruları sırayla yazıya geçirir.
+- **Koça konuşarak sor.** Yapay zekâ koçunda "Konuş" düğmesine bas, sorunu söyle, "Bitir ve gönder"e bas. Söylediğin yazıya çevrilip kendiliğinden gönderilir. Ana ekranda da "Sesle sor" düğmesi var. Gemini anahtarı gerekir.
