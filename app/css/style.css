@@ -149,3 +149,6 @@ dl{margin:0}dt{color:var(--mur2);font-size:13.500px}dd{margin:0;font-weight:650;
 /* telefonda geniş tablolar sığsın */
 @media(max-width:480px){.qt th:nth-last-child(n+5),.qt th:nth-last-child(n+5)~th{padding:7px 4px;font-size:12px}.qt th:nth-last-child(n+5)~th{letter-spacing:-.01em}}
 .par+.par{margin-top:10px}
+/* bölüm sekmeleri ve günün akışı */
+.skm{max-width:1280px;margin:0 auto 18px;display:flex;gap:4px;border-bottom:1px solid var(--cz);overflow-x:auto;scrollbar-width:none}.skm button{flex:none;padding:8px 14px 10px;font-weight:550;color:var(--mur2);border-bottom:2.500px solid transparent;margin-bottom:-1px}.skm button:hover{color:var(--mur)}.skm .on{color:var(--mav);border-color:var(--mav)}
+.syf>.devam{padding:14px 18px}.syf>.devam b{font-size:16px}
