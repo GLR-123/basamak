@@ -19,3 +19,4 @@
 .d9o{max-height:min(58vh,560px);overflow:auto;padding-right:6px}.d9o h3{margin-top:14px}.d9o .dg{font-weight:700;color:var(--yes)}
 @media(max-width:760px){.d9h>button{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}.d9h>button>b{grid-column:1/-1}.d9k{grid-column:1/-1}.d9n{text-align:left}.d9l li{flex-wrap:wrap}}
 .d9>.pbar{height:7px;flex:none;margin:2px 0 4px}.skm:has(>:nth-child(2):last-child){justify-content:flex-start}
+.pen .adms{grid-template-columns:1fr}.bgk{flex-wrap:wrap}.bgk>div{flex:1 1 220px}

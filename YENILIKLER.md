@@ -1,1 +1,4 @@
-- **Her gün karışık.** 90 günlük programda konular artık sırayla bitmiyor: her gün matematik, problem ve sayısal mantıktan yeni kalıplar birlikte geliyor, geometri üçüncü haftada katılıyor. Çözdüğün kalıplar sayılmaya devam eder.
+- **Günün sorularını yazdır.** Ana ekrandaki "Soruları yazdır" düğmesi o günün bütün sorularını tek kâğıtta verir: her kalıbın başında çözümlü bir örnek, altında soruların ve işlem boşluğu var. Çözünce yanıtlarını klavyeden ya da optik formun fotoğrafıyla girersin, biten işler kendiliğinden işaretlenir.
+- **Hızlı koç.** Koç yanıtını beklemeden, yazdıkça gösterir. Model takılırsa 15 saniyede yedeğe geçer.
+- **Yapay zekâ telefonda da.** Eşitleme açıksa bilgisayarda eklediğin yapay zekâ ve koç sohbetin telefonda da çıkar. Anahtarın gizli depona şifrelenerek konur.
+- Soru çözme ekranındaki gereksiz kaydırma çubuğu kaldırıldı.
