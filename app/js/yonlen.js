@@ -6,6 +6,8 @@ const YER=[
 ['bgun','Bugünün işlerine başla','Ana ekran, sarı kutu, Ekranda çöz','günün işlerini ekranda sırayla açar','nerden basla|nereden basla|bugun ne|bugunun is|gunun is|calismaya basla|ne calis|ne yap|basliyorum|ekranda coz'],
 ['git:optik','Optik okut','telefonda alttaki Optik sekmesi; bilgisayarda Deneme, Optik okut sekmesi','işaretlenen optik formun fotoğrafını okur, doğru ve yanlışı gösterir','optik|optigi|formu oku|form oku|okut'],
 ['d9Kg','Bugünün sorularını yazdır','Ana ekran, sarı kutu, Soruları yazdır','günün sorularını kâğıda döker; sayısal ve sözel ayrı çıkar, PDF de olur','yazdir|cikti|kagida dok|pdf al|print|yazici'],
+['d9Cok','Birden çok günü yazdır','Plan ve hedef, Sonraki günler','bugün, yarın ve sonraki günlerin kâğıtlarını birlikte basar','yarinin sorulari|yarini yazdir|birden cok gun|toplu yazdir|sonraki gun'],
+['gnGit','Kaç günde ne biter','Plan ve hedef, Kaç günde ne biter','10., 20., 30. günün sonunda biten, süren ve kalan konular','kac gunde|ne zaman bit|hangi konular bit|konular ne zaman'],
 ['d9Gir','Kâğıttaki yanıtları gir','Ana ekran, sarı kutu, Yanıtları gir','kâğıtta çözülen günü klavyeyle ya da optik form fotoğrafıyla işler','yanitlari gir|yanitlari nere|cevaplari nere|yanitlarimi nere|cevaplarimi nere|cevaplari gir|yanitlarimi gir|cevaplarimi gir|sonuc gir'],
 ['git:ders','Dersler','menüde Dersler','39 konunun listesi','dersler|konu listesi|konular nere|butun konular|konu anlatim'],
 ['git:kutup','Kütüphane','Dersler, Kütüphane sekmesi','eski kâğıt testler, bütün notların PDF’i, favoriler, kayıtlı videolar','kutuphane|ders not|notlar|konu notu|kayitli video|eski kagit|kagit testlerim'],

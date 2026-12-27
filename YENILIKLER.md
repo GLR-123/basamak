@@ -1,3 +1,3 @@
-- **Sayısal ve sözel ayrı çıktı.** Günün soruları iki ayrı kâğıt olur, her birinin kendi optik formu vardır. Sözeli "Sonraya bırak" ile erteleyip sonraki güne geçebilirsin.
-- **Telefonda Optik sekmesi.** Formun fotoğrafını çek; hangi kâğıt olduğunu form kendisi söyler, doğru, yanlış ve netin ekrana gelir.
-- Önceden bastığın 40 soruluk kâğıtta yalnız sayısalı işaretlediysen sözel boş sayılmaz, sonra girebilirsin.
+- **Sonraki günler.** Plan ve hedef sayfasında her günün kalıplarını, konularını ve soru sayısını önceden görürsün.
+- **Kaç günde ne biter?** 10., 20., 30., 45., 60. gün ve program sonunda biten, süren ve kalan konular, tarihi ve sayısal hedefiyle.
+- **Birden çok günü yazdır.** Bugünü, yarını ve sonraki günleri seçip tek seferde yazdır ya da PDF kaydet. Her kâğıdın kendi optik formu olur.
