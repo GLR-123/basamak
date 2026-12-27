@@ -1,3 +1,7 @@
-- **Sonraki günler.** Plan ve hedef sayfasında her günün kalıplarını, konularını ve soru sayısını önceden görürsün.
-- **Kaç günde ne biter?** 10., 20., 30., 45., 60. gün ve program sonunda biten, süren ve kalan konular, tarihi ve sayısal hedefiyle.
-- **Birden çok günü yazdır.** Bugünü, yarını ve sonraki günleri seçip tek seferde yazdır ya da PDF kaydet. Her kâğıdın kendi optik formu olur.
+- Ana ekranda günler yan yana duruyor. Yarına ya da haftanın başka bir gününe bas: o günün konularını, örneklerini ve sorularını önceden gör, o günü ya da bütün haftayı yazdır.
+- "Yanlışlarımı yazdır": tekrar zamanı gelen yanlışların kâğıda basılır, optik formla okunur.
+- Haftanın telafisi: son 7 günde en çok zorlandığın kalıplardan yeni sorular.
+- Kâğıtta süre: "Başladım" ve "Bitirdim" düğmeleri. Sonuçta soru başına kaç saniye harcadığını görürsün.
+- Kâğıttaki her kalıbın yanında kare kod var. Telefonla okutunca o kalıbın çözümlü örneği açılır.
+- 28, 56 ve 84. günler artık 100 soruluk tam deneme.
+- "Bugün çalışamadım" deyince plan bir gün kayar, istersen geri alırsın.

@@ -14,3 +14,4 @@ main{columns:2;column-gap:9mm;column-rule:.2mm solid #999}main.tek{columns:1}sec
 .gb{break-inside:avoid;break-after:avoid;margin-bottom:5mm}.gb h3{font-size:12pt;margin:0 0 2mm;padding-bottom:1mm;border-bottom:.4mm solid #111}.or{border:.25mm solid #888;padding:2.5mm 3mm;font-size:9.5pt}.or p{margin:1mm 0 0}.or p>span:not(.katex):not([class]){margin-right:4mm;display:inline-block}
 
 .kkg+.kkg{break-before:page}@media screen{.kkg+.kkg{margin-top:20mm;border-top:1px dashed #999;padding-top:10mm}}
+.gb:after{content:'';display:block;clear:both}.qr{float:right;width:17mm;margin:0 0 1mm 2mm;text-align:center;font-size:6.5pt;line-height:1.15;color:#333}.qr svg{display:block;width:17mm;height:17mm}
