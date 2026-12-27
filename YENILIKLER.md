@@ -1,3 +1,4 @@
-- **Telefonda yapay zekâ.** Koç sayfası bilgisayarındaki yapay zekâyı açılır açılmaz arar. Gelmediyse nedenini söyler; bağlantı kodu eskiyse aynı sayfadan yeniden bağlanırsın, kayıtların silinmez.
-- **Koç düğmeleri.** Koçun önerileri artık "plan|Planı aç" gibi yazı olarak değil, basılabilir düğme olarak çıkar.
-- **Daha hızlı koç.** Model 7 saniyede yanıta başlamazsa yedeğe geçilir ve 10 dakika boyunca önce yedek kullanılır.
+- **Koç seni istediğin yere götürür.** "Yanlış defteri nerede" diye sorunca yerini söyler ve düğmesini verir; "çıkmış soruları aç" dersen sayfayı kendisi açar. Bu yanıtlar internet beklemeden, anında gelir.
+- **Soru bulma.** "Yaş sorusu bul" yazınca daha önce çözdüğün uyan soruları ve aynı türden yeni soru kalıplarını düğme olarak gösterir.
+- **Ayar değiştirme.** "Koyu temaya geç" ya da "günlük hedefimi 50 yap" demen yeter.
+- Yapay zekâ artık uygulamanın bütün sayfalarını, ayarlarını ve düğmelerini biliyor; olmayan bir yere yönlendirmez.
