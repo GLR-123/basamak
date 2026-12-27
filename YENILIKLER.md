@@ -1,3 +1,3 @@
-- **Sesle sorma düzeltildi.** Söylediğin artık hızlı modelle yazıya çevrilir. Model takılırsa uygulama 90 saniye beklemez, 6 saniyede bir sıradaki modeli de dener.
-- **Kaydın silinmez.** Çeviri olmazsa "Yeniden dene" düğmesine basman yeter, baştan konuşmazsın.
-- Koç yanıtı yarım kalırsa soruyu kendisi yeniden sorar; asıl modelin günlük hakkı dolunca önce aynı güçte iki yedek denenir.
+- **Tek sabit yapay zekâ.** Koç, sesle sorma ve fotoğraf okuma artık hep aynı modeli kullanır ve yanıtlamadan önce daha çok düşünür. Günlük ücretsiz hakkı en geniş model seçildi.
+- **Sesle sorma düzeltildi.** Söylediğin hızlıca yazıya çevrilir. Çeviri olmazsa kaydın silinmez, "Yeniden dene"ye basman yeter.
+- **Yanıtlar kaybolmaz.** Yarım kalan yanıt yeniden istenir; sen başka sayfadayken gelen yanıt da sohbette durur.

@@ -6,7 +6,7 @@ const temiz=v=>JSON.parse(JSON.stringify(v));
 let reg=null;const bekle=async ms=>{const s=Date.now();while(Date.now()-s<ms){if(reg?.waiting)return true;await new Promise(z=>setTimeout(z,250))}return!!reg?.waiting};
 const surumK=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0};
 const cerceve=(d,yaz)=>{document.querySelector('.bsk')?.remove();const k=document.createElement('div');k.className='bsk';k.innerHTML='<div class="bskb"><button class="btn ikin">Kapat</button><button class="btn ana">Yazdır ya da PDF yap</button></div><iframe src="yazdir.html" title="Yazdırma önizlemesi"></iframe>';const f=k.querySelector('iframe'),m=e=>{if(e.source===f.contentWindow&&e.data==='yazdirHazir')f.contentWindow.postMessage({kur:d},'*')};addEventListener('message',m);k.querySelector('.ikin').onclick=()=>{removeEventListener('message',m);k.remove()};k.querySelector('.ana').onclick=()=>{f.contentWindow.focus();f.contentWindow.print()};document.body.append(k);return null};
-const esAl=()=>al('gizli','esitleme');const L=async()=>await al('kv','aiList')||[];
+const esAl=()=>al('gizli','esitleme');const L=async()=>(await al('kv','aiList')||[]).map(x=>({...x,model:AIC.duzM(x.sag,x.model)}));
 let _pd=null;const aiHep=async()=>(await Promise.all((await L()).map(async z=>({...z,key:await al('gizli',z.id)})))).filter(z=>z.key);
 window.api={web:true,
 yukle:async()=>{navigator.storage?.persist?.().catch(()=>{});const k=await say('kv'),v=await hep('kv');return{kv:Object.fromEntries(k.map((a,i)=>[a,v[i]])),cozum:await hep('cozum'),defter:await hep('defter'),deneme:await hep('deneme'),surum:SURUM}},

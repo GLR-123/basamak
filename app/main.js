@@ -34,6 +34,7 @@ const kvKoy = (k, v) => db.prepare('INSERT INTO kv VALUES(?,?) ON CONFLICT(k) DO
 const MODEL = AIC.MODEL;
 /* 1.0'daki tek anahtarı yeni listeye taşır; çözülemezse eski kayıt yerinde kalır */
 function goc() {
+  { const L = kvAl('aiList') || []; let d = 0; for (const x of L) { const m = AIC.duzM(x.sag, x.model); if (m !== x.model) { x.model = m; d = 1; } } if (d) kvKoy('aiList', L); }
   const e = kvAl('anahtar'); if (!e) return;
   try { const k = safeStorage.decryptString(Buffer.from(e, 'base64')), a = kvAl('ayar') || {}; const sag = /^sk-ant/.test(k) ? 'claude' : /^(AIza|AQ\.)/.test(k) ? 'gemini' : a.ai || 'claude'; const id = crypto.randomUUID(); const L = kvAl('aiList') || []; L.push({ id, sag, ad: sag === 'claude' ? 'Claude' : 'Gemini', model: a.ai === sag && a.model ? a.model : MODEL[sag], son: k.slice(-4) });
     db.exec('BEGIN'); db.prepare('INSERT INTO gizli VALUES(?,?)').run(id, JSON.stringify(e)); kvKoy('aiList', L); if (!kvAl('aiAktif')) kvKoy('aiAktif', id); db.prepare("DELETE FROM kv WHERE k='anahtar'").run(); db.exec('COMMIT');
