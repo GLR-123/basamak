@@ -4,28 +4,37 @@ const YAV={},NE={};const yenilenme=()=>{try{const[h,m]=new Intl.DateTimeFormat('
 /* yanıt yarıda mı kaldı: bitiş işareti yok ya da son kart/düğme kapanmamış */
 const yarim=(t,fr)=>!t.trim()||!['STOP','MAX_TOKENS'].includes(fr)||/\[\[[^\]]*$|\{\{[^}]*$/.test(t);
 async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
-  const G=sag==='gemini',video=mesajlar.some(m=>m.ek?.video),sn=video?240:90,kim={ad,model},ctl=AbortSignal.timeout(sn*1000);
+  const G=sag==='gemini',video=mesajlar.some(m=>m.ek?.video),sesli=G&&mesajlar.some(m=>/^audio\//.test(m.ek?.mime||'')),sn=video?240:sesli?60:90,kim={ad,model},ctl=AbortSignal.timeout(sn*1000);
   if(video&&!G)return{kim,hata:'Video okumak için Gemini anahtarı gerekiyor.'};
   /* YouTube bağlantısını Gemini kendisi açar; video cihaza inmez. fps düşük: soru ekranda uzun kalır */
   const vid=e=>({file_data:{file_uri:e.video},video_metadata:{start_offset:e.bas+'s',end_offset:e.son+'s',fps:.25}});
   /* hizli: sohbette Gemini az düşünür ve yanıtı yazdıkça gönderir. parca(metin) her seferinde o ana kadarki metnin tamamını alır */
-  const ekli=mesajlar.some(m=>m.ek),sohbet=!!(hizli&&parca&&G);let dus=!!hizli&&!ekli;
+  const ekli=mesajlar.some(m=>m.ek),sohbet=!!(hizli&&parca&&G);let dus=!!hizli&&(!ekli||sesli);
   const metin=j=>(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
   const akis=async res=>{const o=res.body.getReader(),z=new TextDecoder();let b='',t='',fr='';
     /* 20 saniye boyunca yeni parça gelmezse akış kopmuş sayılır */
     const oku=()=>{let k;return Promise.race([o.read(),new Promise((_,n)=>{k=setTimeout(()=>n(Error('dur')),20000)})]).finally(()=>clearTimeout(k))};
     try{for(;;){const{done,value}=await oku();b+=z.decode(value||new Uint8Array(),{stream:!done});const L=b.split(/\r?\n/);b=done?'':L.pop();for(const s of L){if(!s.startsWith('data:'))continue;let j;try{j=JSON.parse(s.slice(5))}catch{continue}fr=j.candidates?.[0]?.finishReason||fr;const y=metin(j);if(y){t+=y;parca(t)}}if(done)break}}catch{fr='';o.cancel().catch(()=>{});if(ctl.aborted)throw ctl.reason}
     return{st:200,yarim:yarim(t,fr),j:{candidates:[{finishReason:fr,content:{parts:[{text:t}]}}]}}};
-  const sor=async(md,duz)=>{
-    /* ilk yanıt 7 saniyede (dosyalı soruda 30) başlamazsa bu modeli bırak, yedeğe geç */
-    const ilkS=new AbortController(),ak=G&&parca&&!duz,sig=ak?AbortSignal.any([ctl,ilkS.signal]):ctl,zt=ak&&setTimeout(()=>ilkS.abort(),ekli?30000:7000);
+  const sor=async(md,duz,dur)=>{
+    /* ilk yanıt 7 saniyede (dosyalı soruda 30) başlamazsa, akışsız yanıt 40 saniyede bitmezse bu modeli bırak, yedeğe geç */
+    const ilkS=new AbortController(),ak=G&&parca&&!duz,sig=AbortSignal.any([ctl,ilkS.signal,...(dur?[dur]:[])]),zt=G&&!video&&!sesli&&setTimeout(()=>ilkS.abort(),ak?(ekli?30000:7000):duz?20000:40000);
     const c=G?mesajlar.map(m=>({role:m.rol==='ai'?'model':'user',parts:[...(m.ek?[m.ek.video?vid(m.ek):{inline_data:{mime_type:m.ek.mime,data:m.ek.data}}]:[]),{text:m.t}]}))
       :mesajlar.map(m=>({role:m.rol==='ai'?'assistant':'user',content:[...(m.ek?[{type:m.ek.mime==='application/pdf'?'document':'image',source:{type:'base64',media_type:m.ek.mime,data:m.ek.data}}]:[]),{type:'text',text:m.t}]}));
-    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>clearTimeout(zt))
+    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>{if(ak)clearTimeout(zt)})
       :await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',...(web?{'anthropic-dangerous-direct-browser-access':'true'}:{})},body:JSON.stringify({model:md,max_tokens:4000,system:sistem,messages:c})});
-    if(!res)return{st:504,j:null,gec:1};if(ak&&res.ok)return akis(res);
-    let j=null;try{j=await res.json()}catch(e){if(e.name==='TimeoutError')throw e}return{st:res.ok&&!j?502:res.status,j}};
+    if(!res){clearTimeout(zt);return{st:504,j:null,gec:1}}if(ak&&res.ok)return akis(res);
+    let j=null;try{j=await res.json()}catch(e){if(ctl.aborted)throw e}clearTimeout(zt);return{st:res.ok&&!j?502:res.status,j,...(ilkS.signal.aborted?{gec:1}:{})}};
+  const dolu=(md,c)=>{if(c.st===429){const g=/per ?day/i.test(JSON.stringify(c.j||''));YAV[md]=g?yenilenme():Date.now()+6e4;NE[md]=g?'asıl modelin bugünkü ücretsiz hakkı doldu':'asıl model dakikalık sınıra takıldı'}else if(c.st>=500||c.st===404){YAV[md]=Date.now()+6e5;NE[md]=c.kesik?'asıl modelin yanıtı yarım geldi':c.gec?'asıl model geç kaldı':c.st===404?'asıl model bulunamadı':'asıl model yoğun'}};
+  /* ses kaydı: hafif modelle başla; 6 saniyede yanıt gelmezse ya da hata verirse beklemeden sıradakini de başlat, ilk gelen kazanır. Böylece asıl modelin hakkı da harcanmaz */
+  const yaris=L=>new Promise((bitti,hata)=>{const dur=new AbortController();let i=0,acik=0,ilk=null,son=false,z;
+    const bitir=(f,x)=>{if(son)return;son=true;clearTimeout(z);dur.abort();f(x)};
+    const basla=()=>{clearTimeout(z);if(son)return;if(i>=L.length){if(!acik)bitir(bitti,ilk);return}const md=L[i++];acik++;z=setTimeout(basla,6000);
+      (async()=>{let c=await sor(md,1,dur.signal);if(c.st===400&&/think/i.test(c.j?.error?.message||'')){dus=false;c=await sor(md,1,dur.signal)}return c})().then(c=>{acik--;if(son)return;if(c.st===200&&metin(c.j).trim())return bitir(bitti,{...c,md});dolu(md,c);ilk||=c;[401,403].includes(c.st)?bitir(bitti,c):basla()},e=>{acik--;ctl.aborted||!/abort/i.test(e.name)?bitir(hata,e):basla()})};basla()});
   try{
+    if(sesli){const L=[...new Set(['gemini-flash-lite-latest','gemini-3.1-flash-lite',model,'gemini-3.6-flash','gemini-3-flash-preview'])],a=m=>!(YAV[m]>Date.now()),c=await yaris([...L.filter(a),...L.filter(m=>!a(m))]);
+      if(c.md)return{kim:{ad,model:c.md},t:metin(c.j)};if(c.st===200)return{kim,t:''};
+      return{kim,hata:c.st===429?'Bugünkü ücretsiz kullanım sınırı doldu.':[400,401,403].includes(c.st)?`Google isteği kabul etmedi${c.j?.error?.message?': '+c.j.error.message:'.'}`:'Google şu an yanıt vermiyor.'}}
     /* yoğunlukta (5xx) aynı modeli bekleyip yeniden dene; Gemini'de sonra aynı anahtarla yedek modellere geç */
     const hepsi=G?[...new Set([model,'gemini-3.6-flash','gemini-3-flash-preview','gemini-flash-lite-latest','gemini-3.1-flash-lite'])]:[model],acik=m=>!(YAV[m]>Date.now()),yedek=sohbet?[...hepsi.filter(acik),...hepsi.filter(m=>!acik(m))]:hepsi;let ilk=null,enUzun='',takildi=false;
     for(const md of yedek){/* bir model takıldıysa sohbette öteki büyük modelleri de bekleme, doğrudan hafif modele geç */if(takildi&&!/lite/.test(md))continue;
@@ -34,7 +43,7 @@ async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
         if(c.yarim){const k=metin(c.j);if(k.length>enUzun.length)enUzun=k;const d=await sor(md,1);c=d.st===200&&!yarim(metin(d.j),d.j?.candidates?.[0]?.finishReason)?d:{st:502,j:null,gec:1,kesik:1}}
         if(c.st<500||c.gec)break}
       if(sohbet&&c.gec&&!c.kesik)takildi=true;
-      if(c.st===429){const g=/per ?day/i.test(JSON.stringify(c.j||''));YAV[md]=g?yenilenme():Date.now()+6e4;NE[md]=g?'asıl modelin bugünkü ücretsiz hakkı doldu':'asıl model dakikalık sınıra takıldı'}else if(c.st>=500||c.st===404){YAV[md]=Date.now()+6e5;NE[md]=c.kesik?'asıl modelin yanıtı yarım geldi':c.gec?'asıl model geç kaldı':c.st===404?'asıl model bulunamadı':'asıl model yoğun'}
+      dolu(md,c);
       if(c.st===200){delete YAV[md];const t=G?metin(c.j):(c.j.content||[]).filter(p=>p.type==='text').map(p=>p.text).join('');return{kim:{ad,model:md,...(md!==model&&NE[model]?{not:NE[model]}:{})},t:t||'Yanıt boş geldi, soruyu yeniden gönder.'}}
       ilk||=c;if(c.st<500&&c.st!==429&&md===model)break}
     if(enUzun.length>40)return{kim,t:enUzun.replace(/\[\[[^\]]*$|\{\{[^}]*$/,'')+'\n\n(Yanıt burada kesildi. “Devam et” yazabilirsin.)'};

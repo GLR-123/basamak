@@ -1,3 +1,3 @@
-- **Yarım kalan yanıtlar.** Koçun yanıtı yolda kesilirse uygulama bunu fark edip soruyu kendisi yeniden sorar.
-- **Daha iyi yanıtlar.** Asıl modelin günlük ücretsiz hakkı dolunca önce aynı güçte iki model denenir, hafif model en sona kalır. Yanıtın altında neden yedeğin kullanıldığı yazar.
-- "Neden" sorularına koç kısa ve örnekli yanıt verir, gereksiz düğme koymaz. Yazı olarak kalan düğmeler düzeltildi.
+- **Sesle sorma düzeltildi.** Söylediğin artık hızlı modelle yazıya çevrilir. Model takılırsa uygulama 90 saniye beklemez, 6 saniyede bir sıradaki modeli de dener.
+- **Kaydın silinmez.** Çeviri olmazsa "Yeniden dene" düğmesine basman yeter, baştan konuşmazsın.
+- Koç yanıtı yarım kalırsa soruyu kendisi yeniden sorar; asıl modelin günlük hakkı dolunca önce aynı güçte iki yedek denenir.
