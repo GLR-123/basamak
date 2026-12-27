@@ -1,3 +1,3 @@
-- **Konuşurken Durdur.** Kaydı durdurur ve söylediğini kutuya yazar; düzeltip kendin gönderirsin. "Bitir ve gönder" doğrudan gönderir.
-- **Koç yanıtlarken Durdur.** O ana kadar yazdığı kalır. Henüz yazmaya başlamadıysa sorun kutuya geri döner.
-- Sohbette artık "Gemini" yerine "Etap DGS yapay zekâ koçu" yazar.
+- **Sayısal ve sözel ayrı çıktı.** Günün soruları iki ayrı kâğıt olur, her birinin kendi optik formu vardır. Sözeli "Sonraya bırak" ile erteleyip sonraki güne geçebilirsin.
+- **Telefonda Optik sekmesi.** Formun fotoğrafını çek; hangi kâğıt olduğunu form kendisi söyler, doğru, yanlış ve netin ekrana gelir.
+- Önceden bastığın 40 soruluk kâğıtta yalnız sayısalı işaretlediysen sözel boş sayılmaz, sonra girebilirsin.

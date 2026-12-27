@@ -4,8 +4,9 @@
 const YER=[
 ['git:ev','Ana ekran','menüde en üstte','günün işleri ve kalan gün','ana ekran|ana sayfa|anasayfa|basa don'],
 ['bgun','Bugünün işlerine başla','Ana ekran, sarı kutu, Ekranda çöz','günün işlerini ekranda sırayla açar','nerden basla|nereden basla|bugun ne|bugunun is|gunun is|calismaya basla|ne calis|ne yap|basliyorum|ekranda coz'],
-['d9Kg','Bugünün sorularını yazdır','Ana ekran, sarı kutu, Soruları yazdır','günün bütün sorularını kâğıda döker, PDF de olur','yazdir|cikti|kagida dok|pdf al|print|yazici'],
-['d9Gir','Kâğıttaki yanıtları gir','Ana ekran, sarı kutu, Yanıtları gir','kâğıtta çözülen günü klavyeyle ya da optik form fotoğrafıyla işler','yanitlari gir|yanitlari nere|cevaplari nere|yanitlarimi nere|cevaplarimi nere|cevaplari gir|yanitlarimi gir|cevaplarimi gir|sonuc gir|optik'],
+['git:optik','Optik okut','telefonda alttaki Optik sekmesi; bilgisayarda Deneme, Optik okut sekmesi','işaretlenen optik formun fotoğrafını okur, doğru ve yanlışı gösterir','optik|optigi|formu oku|form oku|okut'],
+['d9Kg','Bugünün sorularını yazdır','Ana ekran, sarı kutu, Soruları yazdır','günün sorularını kâğıda döker; sayısal ve sözel ayrı çıkar, PDF de olur','yazdir|cikti|kagida dok|pdf al|print|yazici'],
+['d9Gir','Kâğıttaki yanıtları gir','Ana ekran, sarı kutu, Yanıtları gir','kâğıtta çözülen günü klavyeyle ya da optik form fotoğrafıyla işler','yanitlari gir|yanitlari nere|cevaplari nere|yanitlarimi nere|cevaplarimi nere|cevaplari gir|yanitlarimi gir|cevaplarimi gir|sonuc gir'],
 ['git:ders','Dersler','menüde Dersler','39 konunun listesi','dersler|konu listesi|konular nere|butun konular|konu anlatim'],
 ['git:kutup','Kütüphane','Dersler, Kütüphane sekmesi','eski kâğıt testler, bütün notların PDF’i, favoriler, kayıtlı videolar','kutuphane|ders not|notlar|konu notu|kayitli video|eski kagit|kagit testlerim'],
 ['favGor','Favori sorular','Yanlış defteri, Favoriler','yıldızladığın sorular','favori|yildiz'],
