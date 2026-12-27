@@ -1,4 +1,3 @@
-- **Günün sorularını yazdır.** Ana ekrandaki "Soruları yazdır" düğmesi o günün bütün sorularını tek kâğıtta verir: her kalıbın başında çözümlü bir örnek, altında soruların ve işlem boşluğu var. Çözünce yanıtlarını klavyeden ya da optik formun fotoğrafıyla girersin, biten işler kendiliğinden işaretlenir.
-- **Hızlı koç.** Koç yanıtını beklemeden, yazdıkça gösterir. Model takılırsa 15 saniyede yedeğe geçer.
-- **Yapay zekâ telefonda da.** Eşitleme açıksa bilgisayarda eklediğin yapay zekâ ve koç sohbetin telefonda da çıkar. Anahtarın gizli depona şifrelenerek konur.
-- Soru çözme ekranındaki gereksiz kaydırma çubuğu kaldırıldı.
+- **Telefonda yapay zekâ.** Koç sayfası bilgisayarındaki yapay zekâyı açılır açılmaz arar. Gelmediyse nedenini söyler; bağlantı kodu eskiyse aynı sayfadan yeniden bağlanırsın, kayıtların silinmez.
+- **Koç düğmeleri.** Koçun önerileri artık "plan|Planı aç" gibi yazı olarak değil, basılabilir düğme olarak çıkar.
+- **Daha hızlı koç.** Model 7 saniyede yanıta başlamazsa yedeğe geçilir ve 10 dakika boyunca önce yedek kullanılır.

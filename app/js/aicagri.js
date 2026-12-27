@@ -1,26 +1,28 @@
 /* Claude ve Gemini çağrısı: masaüstü ve telefon sürümü aynı kodu kullanır */
-(function(g){async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
+(function(g){/* takılan ya da yoğun olan model 10 dakika sıranın sonuna geçer; sohbet her seferinde onu beklemez */
+const YAV={};async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
   const G=sag==='gemini',video=mesajlar.some(m=>m.ek?.video),sn=video?240:90,kim={ad,model},ctl=AbortSignal.timeout(sn*1000);
   if(video&&!G)return{kim,hata:'Video okumak için Gemini anahtarı gerekiyor.'};
   /* YouTube bağlantısını Gemini kendisi açar; video cihaza inmez. fps düşük: soru ekranda uzun kalır */
   const vid=e=>({file_data:{file_uri:e.video},video_metadata:{start_offset:e.bas+'s',end_offset:e.son+'s',fps:.25}});
   /* hizli: sohbette Gemini az düşünür ve yanıtı yazdıkça gönderir. parca(metin) her seferinde o ana kadarki metnin tamamını alır */
-  let dus=!!hizli;
+  const ekli=mesajlar.some(m=>m.ek),sohbet=!!(hizli&&parca&&G);let dus=!!hizli&&!ekli;
   const metin=j=>(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
   const akis=async(res,md)=>{const o=res.body.getReader(),z=new TextDecoder();let b='',t='';for(;;){const{done,value}=await o.read();b+=z.decode(value||new Uint8Array(),{stream:!done});const L=b.split(/\r?\n/);b=done?'':L.pop();for(const s of L){if(!s.startsWith('data:'))continue;let j;try{j=JSON.parse(s.slice(5))}catch{continue}const y=metin(j);if(y){t+=y;parca(t)}}if(done)return{st:200,j:{candidates:[{content:{parts:[{text:t}]}}]}}}};
   const sor=async md=>{
-    /* ilk yanıt 15 saniyede başlamazsa bu modeli bırak, yedeğe geç */
-    const ilkS=new AbortController(),ak=G&&parca,sig=ak?AbortSignal.any([ctl,ilkS.signal]):ctl,zt=ak&&setTimeout(()=>ilkS.abort(),15000);
+    /* ilk yanıt 7 saniyede (dosyalı soruda 30) başlamazsa bu modeli bırak, yedeğe geç */
+    const ilkS=new AbortController(),ak=G&&parca,sig=ak?AbortSignal.any([ctl,ilkS.signal]):ctl,zt=ak&&setTimeout(()=>ilkS.abort(),ekli?30000:7000);
     const c=G?mesajlar.map(m=>({role:m.rol==='ai'?'model':'user',parts:[...(m.ek?[m.ek.video?vid(m.ek):{inline_data:{mime_type:m.ek.mime,data:m.ek.data}}]:[]),{text:m.t}]}))
       :mesajlar.map(m=>({role:m.rol==='ai'?'assistant':'user',content:[...(m.ek?[{type:m.ek.mime==='application/pdf'?'document':'image',source:{type:'base64',media_type:m.ek.mime,data:m.ek.data}}]:[]),{type:'text',text:m.t}]}));
-    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>clearTimeout(zt))
+    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus&&!/lite/.test(md)?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>clearTimeout(zt))
       :await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',...(web?{'anthropic-dangerous-direct-browser-access':'true'}:{})},body:JSON.stringify({model:md,max_tokens:4000,system:sistem,messages:c})});
     if(!res)return{st:504,j:null,gec:1};if(ak&&res.ok)return akis(res,md);
     let j=null;try{j=await res.json()}catch(e){if(e.name==='TimeoutError')throw e}return{st:res.ok&&!j?502:res.status,j}};
   try{
     /* yoğunlukta (5xx) aynı modeli bekleyip yeniden dene; Gemini'de sonra aynı anahtarla yedek modellere geç */
-    const yedek=G?[...new Set([model,'gemini-flash-lite-latest','gemini-3.5-flash'])]:[model];let ilk=null;
-    for(const md of yedek){let c;for(const bek of md===model?[0,1500,4000]:[0]){if(bek)await new Promise(z=>setTimeout(z,bek));c=await sor(md);/* düşünme ayarını tanımayan model: ayarsız yeniden sor */if(c.st===400&&dus&&/think/i.test(c.j?.error?.message||'')){dus=false;c=await sor(md)}if(c.st<500||c.gec)break}
+    const yedek=G?[...new Set([model,'gemini-flash-lite-latest','gemini-3.5-flash'])]:[model];if(sohbet&&!ekli)yedek.sort((a,b)=>(Date.now()-(YAV[a]||0)<6e5)-(Date.now()-(YAV[b]||0)<6e5));let ilk=null;
+    for(const md of yedek){let c;for(const bek of md===model&&!sohbet?[0,1500,4000]:[0]){if(bek)await new Promise(z=>setTimeout(z,bek));c=await sor(md);/* düşünme ayarını tanımayan model: ayarsız yeniden sor */if(c.st===400&&dus&&/think/i.test(c.j?.error?.message||'')){dus=false;c=await sor(md)}if(c.st<500||c.gec)break}
+      if(c.st>=500||c.st===429)YAV[md]=Date.now();
       if(c.st===200){const t=G?metin(c.j):(c.j.content||[]).filter(p=>p.type==='text').map(p=>p.text).join('');return{kim:{ad,model:md},t:t||'Yanıt boş geldi, soruyu yeniden gönder.'}}
       ilk||=c;if(c.st<500&&c.st!==429&&md===model)break}
     if(ilk.st>=500)return{kim,hata:`${G?'Google':'Anthropic'} sunucuları şu an çok yoğun. ${G?'Yedek modeller de yanıt vermedi. ':''}Sorun anahtarında değil; birkaç dakika sonra yeniden gönder.`};
