@@ -1,2 +1,4 @@
-- **Sol menünün rengi.** Ayarlar > Görünüm'de sol menü için temadan ayrı bir renk seçebilirsin: mavi, lacivert, turkuaz, yeşil, mor veya grafit.
-- **Uygulama simgesi.** Masaüstünde, Başlat menüsünde ve görev çubuğunda eski simgenin kalması düzeltildi.
+- **90 günlük program.** Saat yok; her günün bitecek işi var. Günde 5–6 soru kalıbı, eski kalıplardan karma 10 soru ve 10 sözel soru gelir. Ana ekranda "Bugün bitecekler" olarak durur.
+- **Kalıp kalıp çalışma.** Önce çözümlü örnek, sonra aynı kalıptan 5 soru. Son 5 soruda 4 doğru yapınca kalıp oturmuş sayılır; oturmayanlar ayrı listede toplanır.
+- **Haftalık ölçüm.** Yedi günde bir 50 sayısal soru çözersin, netin o haftanın hedefiyle yan yana görünür.
+- Eski saatli plana Çalışma planı sayfasından dönebilirsin.

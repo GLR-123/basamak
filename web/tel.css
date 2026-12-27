@@ -33,3 +33,4 @@
 @media(max-width:760px){.web .evk button:last-child:nth-child(odd){grid-column:1/-1}.web .amz footer .btn{padding:10px 12px;flex:1 1 auto}.web .amz footer .ic{display:none}.web .amz main{overflow-x:hidden}.web .amz .frm{overflow-x:auto}}
 
 .web .skm{margin-bottom:14px;gap:0;justify-content:space-between}.web .skm button{padding:7px 7px 9px;font-size:14px}@media(max-width:600px){.web .syf>.devam{flex-wrap:wrap}.web .syf>.devam div{flex:1 1 200px}.web .syf>.devam .btn{flex:1 1 calc(100% - 60px);justify-content:center}}
+.web .dnk .dnr{flex-wrap:wrap}
