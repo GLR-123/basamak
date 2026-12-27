@@ -1,3 +1,3 @@
-- **Tek sabit yapay zekâ.** Koç, sesle sorma ve fotoğraf okuma artık hep aynı modeli kullanır ve yanıtlamadan önce daha çok düşünür. Günlük ücretsiz hakkı en geniş model seçildi.
-- **Sesle sorma düzeltildi.** Söylediğin hızlıca yazıya çevrilir. Çeviri olmazsa kaydın silinmez, "Yeniden dene"ye basman yeter.
-- **Yanıtlar kaybolmaz.** Yarım kalan yanıt yeniden istenir; sen başka sayfadayken gelen yanıt da sohbette durur.
+- **Konuşurken Durdur.** Kaydı durdurur ve söylediğini kutuya yazar; düzeltip kendin gönderirsin. "Bitir ve gönder" doğrudan gönderir.
+- **Koç yanıtlarken Durdur.** O ana kadar yazdığı kalır. Henüz yazmaya başlamadıysa sorun kutuya geri döner.
+- Sohbette artık "Gemini" yerine "Etap DGS yapay zekâ koçu" yazar.
