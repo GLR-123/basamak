@@ -1,7 +1,6 @@
-- Ana ekranda günler yan yana duruyor. Yarına ya da haftanın başka bir gününe bas: o günün konularını, örneklerini ve sorularını önceden gör, o günü ya da bütün haftayı yazdır.
-- "Yanlışlarımı yazdır": tekrar zamanı gelen yanlışların kâğıda basılır, optik formla okunur.
-- Haftanın telafisi: son 7 günde en çok zorlandığın kalıplardan yeni sorular.
-- Kâğıtta süre: "Başladım" ve "Bitirdim" düğmeleri. Sonuçta soru başına kaç saniye harcadığını görürsün.
-- Kâğıttaki her kalıbın yanında kare kod var. Telefonla okutunca o kalıbın çözümlü örneği açılır.
-- 28, 56 ve 84. günler artık 100 soruluk tam deneme.
-- "Bugün çalışamadım" deyince plan bir gün kayar, istersen geri alırsın.
+- Günlük kâğıtta ve ekranda, bir kalıbın sorularından sonra ÖSYM'nin aynı kalıptan sorduğu gerçek sorular geliyor. Üstünde yılı ve numarası yazıyor: "2019-DGS, 14. soru".
+- 2012-2021 sayısal soruları tam (2018 dışında). 2018 ve 2022-2026'dan ÖSYM'nin açtığı sorular da var. Toplam 610 soru, yanıtları ÖSYM'nin anahtarından.
+- 2024 ve 2025'in öteki soruları için kâğıtta kare kod var; okutunca o soruyu çözen hocanın videosu açılıyor.
+- Çıkmış sorular sayfasında soruların kendisi görünüyor; istediğini tek tek çözebilirsin.
+- Kitapçıklar ÖSYM'nin sitesinden bir kez bilgisayarına iner (yaklaşık 30 MB). Çıkmış soruları görmek ve basmak için bilgisayarı kullan; optik formu telefondan okutabilirsin.
+- Daha önce hazırlanmış kâğıdı çözmeye başlamadıysan, yazdırma penceresinden çıkmış sorulu yenisini alabilirsin.

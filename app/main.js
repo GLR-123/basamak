@@ -80,6 +80,20 @@ H('sil', k => { if (/^(kagit_|ck_)/.test(k)) db.prepare('DELETE FROM kv WHERE k=
 async function sayfa(data) { const w = new BrowserWindow({ show: false, webPreferences: { sandbox: true } }); await w.loadFile(path.join(__dirname, 'yazdir.html')); await w.webContents.executeJavaScript(`kur(${JSON.stringify(data).replace(/\u2028|\u2029/g, '')})`); return w; }
 H('pdf', async (data, ad) => { const t = String(ad).replace(/[^\p{L}\p{N} _.-]/gu, '').slice(0, 80) || 'Etap DGS'; const r = await dialog.showSaveDialog(win, { title: 'PDF olarak kaydet', defaultPath: path.join(app.getPath('documents'), t + '.pdf'), filters: [{ name: 'PDF', extensions: ['pdf'] }] }); if (r.canceled) return null; const w = await sayfa(data); try { fs.writeFileSync(r.filePath, await w.webContents.printToPDF({ pageSize: 'A4', printBackground: true, preferCSSPageSize: true })); } catch (e) { return { hata: 'PDF yazılamadı: ' + e.message }; } finally { w.destroy(); } shell.openPath(r.filePath); return { yol: r.filePath }; });
 H('yazdir', async data => { const w = await sayfa(data); return new Promise(ok => w.webContents.print({ printBackground: true, pageSize: 'A4' }, (b, e) => { w.destroy(); ok(b || /cancel/i.test(e || '') ? { ok: b } : { hata: 'Yazıcıya gönderilemedi: ' + e }); })); });
+/* --- ÖSYM kitapçıkları: ÖSYM’nin kendi sitesinden bu bilgisayara iner, özeti tutmayan dosya kullanılmaz --- */
+const OSD = require('./js/q_osym.js'), osYol = y => path.join(app.getPath('userData'), 'osym', y + '.pdf'), osIs = {};
+const osVar = y => Object.hasOwn(OSD, y) && fs.existsSync(osYol(y));
+const osIndir = y => osIs[y] || (osIs[y] = (async () => {
+  if (!Object.hasOwn(OSD, y)) return { hata: 1 }; if (osVar(y)) return { ok: 1 };
+  try {
+    const q = await net.fetch(OSD[y].u, { signal: AbortSignal.timeout(90000) }); if (!q.ok) return { hata: 1 }; const b = Buffer.from(await q.arrayBuffer());
+    if (crypto.createHash('sha256').update(b).digest('hex') !== OSD[y].h) { hataYaz('ösym', y, 'dosya değişmiş', b.length); return { hata: 1 }; }
+    fs.mkdirSync(path.dirname(osYol(y)), { recursive: true }); fs.writeFileSync(osYol(y) + '.iniyor', b); fs.renameSync(osYol(y) + '.iniyor', osYol(y)); return { ok: 1 };
+  } catch (e) { hataYaz('ösym', y, e.message); return { ag: 1 }; }
+})().finally(() => { delete osIs[y]; }));
+H('osymVar', () => Object.keys(OSD).filter(osVar).map(Number));
+H('osymIndir', y => osIndir(String(y)));
+H('osym', async y => { const r = await osIndir(String(y)); return r.ok ? { b: fs.readFileSync(osYol(String(y))) } : r; });
 /* --- GitHub güncellemesi --- */
 const DEPO = 'GLR-123/basamak'; let bulunan = null, indirilen = null, iniyor = false;
 const surumK = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
