@@ -1,6 +1,9 @@
 /* Claude ve Gemini çağrısı: masaüstü ve telefon sürümü aynı kodu kullanır */
-(function(g){/* takılan ya da yoğun olan model 10 dakika sıranın sonuna geçer; sohbet her seferinde onu beklemez */
-const YAV={};async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
+(function(g){/* modelin yeniden denenebileceği an: takılan ya da yoğun olan 10 dakika, günlük ücretsiz hakkı dolan sonraki yenilenmeye kadar atlanır. Hak her modelde ayrıdır ve Pasifik saatiyle gece yarısı yenilenir */
+const YAV={},NE={};const yenilenme=()=>{try{const[h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number);return Date.now()+((24-h)*60-m+2)*6e4}catch{return Date.now()+36e5}};
+/* yanıt yarıda mı kaldı: bitiş işareti yok ya da son kart/düğme kapanmamış */
+const yarim=(t,fr)=>!t.trim()||!['STOP','MAX_TOKENS'].includes(fr)||/\[\[[^\]]*$|\{\{[^}]*$/.test(t);
+async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,parca}){
   const G=sag==='gemini',video=mesajlar.some(m=>m.ek?.video),sn=video?240:90,kim={ad,model},ctl=AbortSignal.timeout(sn*1000);
   if(video&&!G)return{kim,hata:'Video okumak için Gemini anahtarı gerekiyor.'};
   /* YouTube bağlantısını Gemini kendisi açar; video cihaza inmez. fps düşük: soru ekranda uzun kalır */
@@ -8,25 +11,35 @@ const YAV={};async function cagir({sag,ad,model,key,sistem,mesajlar,web,hizli,pa
   /* hizli: sohbette Gemini az düşünür ve yanıtı yazdıkça gönderir. parca(metin) her seferinde o ana kadarki metnin tamamını alır */
   const ekli=mesajlar.some(m=>m.ek),sohbet=!!(hizli&&parca&&G);let dus=!!hizli&&!ekli;
   const metin=j=>(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
-  const akis=async(res,md)=>{const o=res.body.getReader(),z=new TextDecoder();let b='',t='';for(;;){const{done,value}=await o.read();b+=z.decode(value||new Uint8Array(),{stream:!done});const L=b.split(/\r?\n/);b=done?'':L.pop();for(const s of L){if(!s.startsWith('data:'))continue;let j;try{j=JSON.parse(s.slice(5))}catch{continue}const y=metin(j);if(y){t+=y;parca(t)}}if(done)return{st:200,j:{candidates:[{content:{parts:[{text:t}]}}]}}}};
-  const sor=async md=>{
+  const akis=async res=>{const o=res.body.getReader(),z=new TextDecoder();let b='',t='',fr='';
+    /* 20 saniye boyunca yeni parça gelmezse akış kopmuş sayılır */
+    const oku=()=>{let k;return Promise.race([o.read(),new Promise((_,n)=>{k=setTimeout(()=>n(Error('dur')),20000)})]).finally(()=>clearTimeout(k))};
+    try{for(;;){const{done,value}=await oku();b+=z.decode(value||new Uint8Array(),{stream:!done});const L=b.split(/\r?\n/);b=done?'':L.pop();for(const s of L){if(!s.startsWith('data:'))continue;let j;try{j=JSON.parse(s.slice(5))}catch{continue}fr=j.candidates?.[0]?.finishReason||fr;const y=metin(j);if(y){t+=y;parca(t)}}if(done)break}}catch{fr='';o.cancel().catch(()=>{});if(ctl.aborted)throw ctl.reason}
+    return{st:200,yarim:yarim(t,fr),j:{candidates:[{finishReason:fr,content:{parts:[{text:t}]}}]}}};
+  const sor=async(md,duz)=>{
     /* ilk yanıt 7 saniyede (dosyalı soruda 30) başlamazsa bu modeli bırak, yedeğe geç */
-    const ilkS=new AbortController(),ak=G&&parca,sig=ak?AbortSignal.any([ctl,ilkS.signal]):ctl,zt=ak&&setTimeout(()=>ilkS.abort(),ekli?30000:7000);
+    const ilkS=new AbortController(),ak=G&&parca&&!duz,sig=ak?AbortSignal.any([ctl,ilkS.signal]):ctl,zt=ak&&setTimeout(()=>ilkS.abort(),ekli?30000:7000);
     const c=G?mesajlar.map(m=>({role:m.rol==='ai'?'model':'user',parts:[...(m.ek?[m.ek.video?vid(m.ek):{inline_data:{mime_type:m.ek.mime,data:m.ek.data}}]:[]),{text:m.t}]}))
       :mesajlar.map(m=>({role:m.rol==='ai'?'assistant':'user',content:[...(m.ek?[{type:m.ek.mime==='application/pdf'?'document':'image',source:{type:'base64',media_type:m.ek.mime,data:m.ek.data}}]:[]),{type:'text',text:m.t}]}));
-    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus&&!/lite/.test(md)?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>clearTimeout(zt))
+    const res=G?await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:${ak?'streamGenerateContent?alt=sse':'generateContent'}`,{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:sistem}]},contents:c,...(dus?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})}).catch(e=>{if(ilkS.signal.aborted&&!ctl.aborted)return null;throw e}).finally(()=>clearTimeout(zt))
       :await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',...(web?{'anthropic-dangerous-direct-browser-access':'true'}:{})},body:JSON.stringify({model:md,max_tokens:4000,system:sistem,messages:c})});
-    if(!res)return{st:504,j:null,gec:1};if(ak&&res.ok)return akis(res,md);
+    if(!res)return{st:504,j:null,gec:1};if(ak&&res.ok)return akis(res);
     let j=null;try{j=await res.json()}catch(e){if(e.name==='TimeoutError')throw e}return{st:res.ok&&!j?502:res.status,j}};
   try{
     /* yoğunlukta (5xx) aynı modeli bekleyip yeniden dene; Gemini'de sonra aynı anahtarla yedek modellere geç */
-    const yedek=G?[...new Set([model,'gemini-flash-lite-latest','gemini-3.5-flash'])]:[model];if(sohbet&&!ekli)yedek.sort((a,b)=>(Date.now()-(YAV[a]||0)<6e5)-(Date.now()-(YAV[b]||0)<6e5));let ilk=null;
-    for(const md of yedek){let c;for(const bek of md===model&&!sohbet?[0,1500,4000]:[0]){if(bek)await new Promise(z=>setTimeout(z,bek));c=await sor(md);/* düşünme ayarını tanımayan model: ayarsız yeniden sor */if(c.st===400&&dus&&/think/i.test(c.j?.error?.message||'')){dus=false;c=await sor(md)}if(c.st<500||c.gec)break}
-      if(c.st>=500||c.st===429)YAV[md]=Date.now();
-      if(c.st===200){const t=G?metin(c.j):(c.j.content||[]).filter(p=>p.type==='text').map(p=>p.text).join('');return{kim:{ad,model:md},t:t||'Yanıt boş geldi, soruyu yeniden gönder.'}}
+    const hepsi=G?[...new Set([model,'gemini-3.6-flash','gemini-3-flash-preview','gemini-flash-lite-latest','gemini-3.1-flash-lite'])]:[model],acik=m=>!(YAV[m]>Date.now()),yedek=sohbet?[...hepsi.filter(acik),...hepsi.filter(m=>!acik(m))]:hepsi;let ilk=null,enUzun='',takildi=false;
+    for(const md of yedek){/* bir model takıldıysa sohbette öteki büyük modelleri de bekleme, doğrudan hafif modele geç */if(takildi&&!/lite/.test(md))continue;
+      let c;for(const bek of md===model&&!sohbet?[0,1500,4000]:[0]){if(bek)await new Promise(z=>setTimeout(z,bek));c=await sor(md);/* düşünme ayarını tanımayan model: ayarsız yeniden sor */if(c.st===400&&dus&&/think/i.test(c.j?.error?.message||'')){dus=false;c=await sor(md)}
+        /* yarım kalan yanıt: aynı soruyu bir kez akışsız sor */
+        if(c.yarim){const k=metin(c.j);if(k.length>enUzun.length)enUzun=k;const d=await sor(md,1);c=d.st===200&&!yarim(metin(d.j),d.j?.candidates?.[0]?.finishReason)?d:{st:502,j:null,gec:1,kesik:1}}
+        if(c.st<500||c.gec)break}
+      if(sohbet&&c.gec&&!c.kesik)takildi=true;
+      if(c.st===429){const g=/per ?day/i.test(JSON.stringify(c.j||''));YAV[md]=g?yenilenme():Date.now()+6e4;NE[md]=g?'asıl modelin bugünkü ücretsiz hakkı doldu':'asıl model dakikalık sınıra takıldı'}else if(c.st>=500||c.st===404){YAV[md]=Date.now()+6e5;NE[md]=c.kesik?'asıl modelin yanıtı yarım geldi':c.gec?'asıl model geç kaldı':c.st===404?'asıl model bulunamadı':'asıl model yoğun'}
+      if(c.st===200){delete YAV[md];const t=G?metin(c.j):(c.j.content||[]).filter(p=>p.type==='text').map(p=>p.text).join('');return{kim:{ad,model:md,...(md!==model&&NE[model]?{not:NE[model]}:{})},t:t||'Yanıt boş geldi, soruyu yeniden gönder.'}}
       ilk||=c;if(c.st<500&&c.st!==429&&md===model)break}
+    if(enUzun.length>40)return{kim,t:enUzun.replace(/\[\[[^\]]*$|\{\{[^}]*$/,'')+'\n\n(Yanıt burada kesildi. “Devam et” yazabilirsin.)'};
     if(ilk.st>=500)return{kim,hata:`${G?'Google':'Anthropic'} sunucuları şu an çok yoğun. ${G?'Yedek modeller de yanıt vermedi. ':''}Sorun anahtarında değil; birkaç dakika sonra yeniden gönder.`};
-    const m={400:'İstek kabul edilmedi',401:'API anahtarı geçersiz',403:'Bu anahtarın yetkisi yok',404:'Model adı bulunamadı; Ayarlar’dan model adını kontrol et',429:'Kullanım sınırına ulaşıldı, biraz sonra yeniden dene'}[ilk.st]||`Sunucu hatası (${ilk.st})`;return{kim,hata:m+(ilk.j?.error?.message&&ilk.st!==429?` – ${ilk.j.error.message}`:'')};
+    const m={400:'İstek kabul edilmedi',401:'API anahtarı geçersiz',403:'Bu anahtarın yetkisi yok',404:'Model adı bulunamadı; Ayarlar’dan model adını kontrol et',429:'Bütün modellerin ücretsiz kullanım sınırı doldu; birkaç dakika sonra yeniden dene'}[ilk.st]||`Sunucu hatası (${ilk.st})`;return{kim,hata:m+(ilk.j?.error?.message&&ilk.st!==429?` – ${ilk.j.error.message}`:'')};
   }catch(e){return{kim,hata:e.name==='TimeoutError'?`Yanıt ${sn} saniyede gelmedi, yeniden dene.`:'İnternete ulaşılamadı. Bağlantını kontrol et; uygulamanın geri kalanı çevrimdışı çalışır.'}}}
 const MODEL={claude:'claude-sonnet-5-6',gemini:'gemini-flash-latest'};
 /* eşitleme deposuna istek: yalnız seçilen deponun adresine gider */

@@ -1,2 +1,3 @@
-- **Telefon bağlantısı koparsa artık söyler.** Eşitleme kaydı kaybolursa uygulama kendiliğinden yeniden bağlanır. Bağlanamazsa Ayarlar, Telefon ve eşitleme bölümünde nedenini ve yapılacakları yazar.
-- Yeniden bağlanınca bilgisayarın ikinci bir cihaz gibi görünmez, çözdüklerin olduğu gibi kalır.
+- **Yarım kalan yanıtlar.** Koçun yanıtı yolda kesilirse uygulama bunu fark edip soruyu kendisi yeniden sorar.
+- **Daha iyi yanıtlar.** Asıl modelin günlük ücretsiz hakkı dolunca önce aynı güçte iki model denenir, hafif model en sona kalır. Yanıtın altında neden yedeğin kullanıldığı yazar.
+- "Neden" sorularına koç kısa ve örnekli yanıt verir, gereksiz düğme koymaz. Yazı olarak kalan düğmeler düzeltildi.
