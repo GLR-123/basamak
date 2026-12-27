@@ -1,4 +1,2 @@
-- **Koç seni istediğin yere götürür.** "Yanlış defteri nerede" diye sorunca yerini söyler ve düğmesini verir; "çıkmış soruları aç" dersen sayfayı kendisi açar. Bu yanıtlar internet beklemeden, anında gelir.
-- **Soru bulma.** "Yaş sorusu bul" yazınca daha önce çözdüğün uyan soruları ve aynı türden yeni soru kalıplarını düğme olarak gösterir.
-- **Ayar değiştirme.** "Koyu temaya geç" ya da "günlük hedefimi 50 yap" demen yeter.
-- Yapay zekâ artık uygulamanın bütün sayfalarını, ayarlarını ve düğmelerini biliyor; olmayan bir yere yönlendirmez.
+- **Telefon bağlantısı koparsa artık söyler.** Eşitleme kaydı kaybolursa uygulama kendiliğinden yeniden bağlanır. Bağlanamazsa Ayarlar, Telefon ve eşitleme bölümünde nedenini ve yapılacakları yazar.
+- Yeniden bağlanınca bilgisayarın ikinci bir cihaz gibi görünmez, çözdüklerin olduğu gibi kalır.

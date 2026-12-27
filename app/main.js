@@ -122,7 +122,8 @@ H('ai', async ({ id, sistem, mesajlar, hizli, akis }) => {
 });
 /* --- telefonla eşitleme: anahtar şifreli saklanır, arayüze yalnız bağlantı kodu istenince verilir --- */
 const esAl = () => { const d = kvAl('esDepo'), r = db.prepare("SELECT v FROM gizli WHERE id='esitleme'").get(); if (!d || !r) return null; try { return { depo: d, token: safeStorage.decryptString(Buffer.from(JSON.parse(r.v), 'base64')) }; } catch { return null; } };
-H('esBilgi', () => ({ depo: esAl()?.depo || '' }));
+/* durum: var, acilmadi (kayıt duruyor ama Windows şifresini çözemiyor), yok. Nedeni hata.log'a yazılır; anahtarın kendisi yazılmaz */
+H('esBilgi', () => { const d = kvAl('esDepo'), r = db.prepare("SELECT v FROM gizli WHERE id='esitleme'").get(), a = esAl(); if (a) return { depo: a.depo, durum: 'var' }; const durum = d && r ? 'acilmadi' : 'yok'; if (kvAl('es_durum')) hataYaz('eşitleme', durum, 'depo', !!d, 'anahtar', !!r, 'şifreleme', safeStorage.isEncryptionAvailable()); return { depo: '', durum }; });
 H('esAyarla', ({ depo, token }) => { if (!/^[\w.-]+\/[\w.-]+$/.test(depo)) return { hata: 'Depo adını kullanıcı/depo biçiminde yaz.' }; if (!/^[\w-]{20,}$/.test(token)) return { hata: 'Bu, GitHub anahtarına benzemiyor. Anahtar github_pat_ ile başlar; GitHub’daki kopyala simgesiyle alıp yeniden yapıştır.' }; if (!safeStorage.isEncryptionAvailable()) return { hata: 'Bu bilgisayarda şifreli saklama kullanılamıyor.' }; db.prepare("INSERT INTO gizli VALUES('esitleme',?) ON CONFLICT(id) DO UPDATE SET v=excluded.v").run(JSON.stringify(safeStorage.encryptString(token).toString('base64'))); kvKoy('esDepo', depo); return { ok: 1 }; });
 H('esKaldir', () => { db.prepare("DELETE FROM gizli WHERE id='esitleme'").run(); db.prepare("DELETE FROM kv WHERE k='esDepo'").run(); });
 H('esKod', () => { const a = esAl(); return a && `BSMK1|${a.depo}|${a.token}`; });
