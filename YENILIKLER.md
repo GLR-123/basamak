@@ -1,4 +1,4 @@
-- Koça sorduğun sorular artık not ediliyor. Hangi günün hangi sorusu olduğunu koç kendisi buluyor; söylemen gerekmiyor.
-- Sorduğun kâğıt sorusu yanlış defterine eklenir ve ertesi günkü tekrarda yeniden gelir.
-- Ertesi gün ana ekranda “Koça sormuştun, hatırlıyor musun?” çıkar; benzerini çözebilirsin.
-- “Günlerim ve rapor” sayfasında “Koça sordukların” bölümü var.
+- Yapay zekâ koçu artık soruları Çılgın Profesör'ün yoluyla çözüyor. DGS ve ALES çözüm videolarından çıkarılan yöntem koça öğretildi.
+- Çözüm ekranında “Hocanın yolu” yazıyor. “Hoca bunu nasıl çözdü?” düğmesi videoyu tam o sorudan açıyor.
+- Sesli mesaj 2 dakikada kendiliğinden gitmiyor. 15 dakikaya kadar konuşabilir ya da çözüm dinletebilirsin.
+- Koça YouTube bağlantısı yapıştırıp “böyle çöz” diyebilirsin. Koç yolu öğrenir ve saklar; öğrettiklerini koç sayfasında görürsün.
