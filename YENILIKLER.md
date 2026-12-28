@@ -1,5 +1,3 @@
-- Her güne artı bir “Günlük problem” kâğıdı eklendi: 4 normal problem ve 4 DGS tipi problem. Problemler normal programda da duruyor.
-- Problem kâğıdı artı iştir; çözmediğin gün de günün tamamlanmış sayılır.
-- Yazdırma penceresine “Hepsini yazdır” geldi: sayısal, geometri, problem ve sözel tek seferde çıkar.
-- Denemeler artık pazar günleri. O pazar uygun değilsen “Gelecek pazara bırak” diyebilirsin.
-- 4. ve 7. denemeler 100 soruluk tam denemedir.
+- Optik form bir yanıtını yanlış okuduysa artık düzeltebilirsin: Yanlış defterinde sorunun altındaki “Optik yanlış okudu” düğmesine bas, kâğıtta işaretlediğin şıkkı seç. Doğru sayın, netin ve defterin düzelir.
+- Yanlış sorularda artık “Senin yanıtın” da yazıyor; doğru yanıtla karışmıyor.
+- Yapay zekâ koçu son yanlış sorularının tam metnini görüyor; düz yazılan kesirli işlemleri büyük kesir olarak okuyor.
