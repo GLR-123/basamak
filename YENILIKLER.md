@@ -1,3 +1,2 @@
-- Optik form bir yanıtını yanlış okuduysa artık düzeltebilirsin: Yanlış defterinde sorunun altındaki “Optik yanlış okudu” düğmesine bas, kâğıtta işaretlediğin şıkkı seç. Doğru sayın, netin ve defterin düzelir.
-- Yanlış sorularda artık “Senin yanıtın” da yazıyor; doğru yanıtla karışmıyor.
-- Yapay zekâ koçu son yanlış sorularının tam metnini görüyor; düz yazılan kesirli işlemleri büyük kesir olarak okuyor.
+- Güncelleme inerken “Neler yeni?” artık takılmıyor; açınca açık kalıyor.
+- Optik form bir yanıtını yanlış okuduysa Yanlış defterinde sorunun altındaki “Optik yanlış okudu” düğmesiyle düzeltebilirsin.
