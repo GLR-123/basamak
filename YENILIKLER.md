@@ -1,2 +1,3 @@
-- Güncelleme inerken “Neler yeni?” artık takılmıyor; açınca açık kalıyor.
-- Optik form bir yanıtını yanlış okuduysa Yanlış defterinde sorunun altındaki “Optik yanlış okudu” düğmesiyle düzeltebilirsin.
+- Kâğıtta her sorunun altındaki işlem boşluğu artık sorunun uzunluğuna göre ayarlanıyor: kısa işlemlerde az, problemde daha çok, sözelde yok. Aynı sayfaya daha çok soru sığıyor.
+- Yazdırma penceresinde “Soru aralığı” seçimi var: Sık, Normal, Geniş.
+- Güncelleme inerken “Neler yeni?” artık takılmıyor.
