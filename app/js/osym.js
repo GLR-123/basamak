@@ -1,7 +1,9 @@
 /* ÖSYM’nin gerçek çıkmış soruları. Dizin q_osym.js içindedir; sorunun kendisi uygulamada taşınmaz: kitapçık ÖSYM’nin sitesinden
    bu bilgisayara iner, soru oradan kesilip gösterilir ve basılır. Telefona ÖSYM’nin sitesi izin vermediği için orada görüntü yerine bağlantı çıkar. */
+/* yalnız son altı sınav sorulur ve gösterilir (düzen 2022’de değişti). Daha eskilerin yeri dizinde durur: önceden basılmış kâğıtlar açılabilsin */
+const OSE=2021,osYL=Object.keys(DGS.OS).map(Number).filter(y=>y>=OSE);
 const OSB=9e10,osD={},osK={},osV={},osVar=new Set;
-for(const y of Object.keys(DGS.OS))for(const[n,k,c,b,no,...g]of DGS.OS[y].s){const key=`${y}-${n}`;osD[key]={key,y:+y,n,k,c,b,no,g};if(k.includes('_'))(osK[k]=osK[k]||[]).push(key)}
+for(const y of Object.keys(DGS.OS))for(const[n,k,c,b,no,...g]of DGS.OS[y].s){const key=`${y}-${n}`;osD[key]={key,y:+y,n,k,c,b,no,g};if(+y>=OSE&&k.includes('_'))(osK[k]=osK[k]||[]).push(key)}
 for(const k in osK)osK[k].sort((a,b)=>osD[b].y-osD[a].y||osD[a].n-osD[b].n);
 for(const k in DGS.OSV)if(!osD[k.replace('S','')])(osV[DGS.OSV[k]]=osV[DGS.OSV[k]]||[]).push(k);
 /* kesitin özgün boyu (pt): yer önceden ayrılır, görüntü gelince sayfa oynamaz */
@@ -14,11 +16,11 @@ function osQ(id,x){const P=DGS.byId[id];if(!P||!x)return null;const o=x.k===id;r
 steps:[...(o?[`Bu soru “${P.name}” kalıbından. Kalıbın çözümlü örneğindeki adımları bu soruya uygula.`]:[]),`ÖSYM’nin yanıt anahtarına göre doğru yanıt ${HRF[x.c]}.`],hint:o&&P.tn?P.tn:'',alt:'',set:'',t:100}}
 const osSoru=key=>{const x=osD[key];return osQ(x.k.includes('_')?x.k:DGS.pat[x.k][0].id,x)};
 /* bu kalıptan, daha önce sorulmamış en yeni çıkmış sorular; kitapçığı inmemiş yıl atlanır */
-function osSec(p,m){if(!osVar.size)return[];const G=new Set(S.cz.filter(x=>x.pid===p).map(x=>x.uid));for(const t of kgHepsi())for(const q of t.Q)if(q.os)G.add(q.uid);return(osK[p]||[]).filter(k=>osVar.has(osD[k].y)).map(osSoru).filter(q=>!G.has(q.uid)).slice(0,m)}
+function osSec(p,m){if(!osInen())return[];const G=new Set(S.cz.filter(x=>x.pid===p).map(x=>x.uid));for(const t of kgHepsi())for(const q of t.Q)if(q.os)G.add(q.uid);return(osK[p]||[]).filter(k=>osVar.has(osD[k].y)).map(osSoru).filter(q=>!G.has(q.uid)).slice(0,m)}
 /* ---- kitapçığı indirme ---- */
 let _osi=null;
-const osIndir=()=>API.web||!API.osymIndir?Promise.resolve():_osi||(_osi=(async()=>{for(const y of await API.osymVar())osVar.add(y);const K=Object.keys(DGS.OS).map(Number).filter(y=>!osVar.has(y)).sort((a,b)=>b-a);await Promise.all([1,2,3,4].map(async()=>{while(K.length){const y=K.shift(),r=await API.osymIndir(y).catch(()=>null);if(r?.ok)osVar.add(y);else if(r?.ag)K.length=0}}))})().finally(()=>{_osi=null;if(SF==='cikmis')ciz()}));
-const osTam=()=>osVar.size>=Object.keys(DGS.OS).length;
+const osIndir=()=>API.web||!API.osymIndir?Promise.resolve():_osi||(_osi=(async()=>{for(const y of await API.osymVar())osVar.add(y);const K=osYL.filter(y=>!osVar.has(y)).sort((a,b)=>b-a);await Promise.all([1,2,3,4].map(async()=>{while(K.length){const y=K.shift(),r=await API.osymIndir(y).catch(()=>null);if(r?.ok)osVar.add(y);else if(r?.ag)K.length=0}}))})().finally(()=>{_osi=null;if(SF==='cikmis')ciz()}));
+const osInen=()=>osYL.filter(y=>osVar.has(y)).length,osTam=()=>osInen()>=osYL.length;
 setTimeout(osIndir,4000);setInterval(()=>{if(!osTam())osIndir()},30*6e4);
 /* ---- sayfadan soruyu kesme ---- */
 const osBel=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
@@ -40,7 +42,7 @@ new MutationObserver(()=>{for(const e of $$('.osg:not([data-d])'))osKoy(e)}).obs
 async function osDol(d){let eks=0;for(const v of d.L||[d])for(const s of v.S||[])if(s.os){const x=osD[s.os];try{s.svg=osImg(await osGor(s.os),x)}catch{eks++;s.svg=`<p>${API.web?'Bu sorunun görüntüsü için kâğıdı bilgisayardan yazdır.':'Bu soru yüklenemedi.'} ÖSYM ${x.y}-DGS kitapçığı, sayfa ${x.b[0]}.</p>`}}if(eks)tost(API.web?'Çıkmış soruların görüntüsü telefonda çıkmaz; kâğıdı bilgisayardan yazdır.':`${eks} çıkmış soru yüklenemedi. İnternetini kontrol edip yeniden yazdır.`,'hat');return d}
 /* ---- çözme ekranı, koç, kalıp penceresi ---- */
 const osVid=k=>({k,b:`${k.slice(0,4)}-DGS, ${k.split('S')[1]}. soru`,id:DGS.VID[k]?.[0]?.id});
-const osYil=p=>{const Y=[...(osK[p]||[]).map(k=>osD[k]),...(osV[p]||[]).map(k=>({y:+k.slice(0,4),n:+k.split('S')[1]}))].sort((a,b)=>b.y-a.y||a.n-b.n);return Y.length?`ÖSYM bu kalıbı ${Y.length} kez sordu: ${Y.slice(0,8).map(x=>`${x.y} (${x.n}. soru)`).join(', ')}${Y.length>8?' ve daha eski yıllar':''}.`:''};
+const osYil=p=>{const Y=[...(osK[p]||[]).map(k=>osD[k]),...(osV[p]||[]).map(k=>({y:+k.slice(0,4),n:+k.split('S')[1]}))].sort((a,b)=>b.y-a.y||a.n-b.n);return Y.length?`Bu kalıp son altı sınavdan şunlarda çıktı: ${Y.slice(0,8).map(x=>`${x.y} (${x.n}. soru)`).join(', ')}${Y.length>8?' ve diğerleri':''}.`:''};
 cozum=(f=>(q,a,o)=>{const h=f(q,a,o);return q.os?h.replace(btn('Video çözümü','videoKonu:'+q.topic,'kucb','oynat'),()=>btn('Bu sorunun video çözümü',`osVd:${q.os}`,'kucb','oynat')+(q.pid?btn('Kalıbın çözümlü örneği',`osOr:${q.pid}`,'kucb','ampul'):'')):h})(cozum);
 const osEk=async q=>{try{const r=await osGor(q.os);return{ad:osAd(osD[q.os]),mime:'image/png',data:r.url.split(',')[1]}}catch{return null}};
 aiGonder=(f=>async(t,g,ek)=>{const q=!ek&&!EK&&kgBaglam(t)?.q;if(q?.os&&S.anahtar)ek=await osEk(q)||undefined;return f(t,g,ek)})(aiGonder);
@@ -49,10 +51,10 @@ Object.assign(ACT,{osVd:k=>{const x=osD[k],v=`${x.y}-S${x.n}`;video({b:osAd(x),L
 osDene:k=>{for(const e of $$(`.osg[data-os="${k}"]`)){e.innerHTML='';delete e.dataset.d;osKoy(e)}},osCoz:k=>baslat({ad:osAd(osD[k]),mod:'test',Q:[osSoru(k)]}),osInd:async()=>{tost('ÖSYM kitapçıkları indiriliyor.');await osIndir();tost(osTam()?'Kitapçıkların tamamı indi.':'İnternetten alınamayan yıllar var. Biraz sonra yeniden dene.',osTam()?'':'hat')}});
 /* ekranda kalıp çözerken: önce uygulamanın soruları, ardından ÖSYM’nin aynı kalıptan sordukları */
 ACT.d9C=p=>{kapat();BG.on=1;const R=osSec(p,2);baslat({ad:DGS.byId[p].name,mod:'test',Q:[...d9Yeni(p,R.length?4:5),...R],d9:p})};
-d9Ornek=(f=>p=>{const r=f(p),y=osYil(p),V=(osV[p]||[]).slice(0,3).map(osVid).filter(v=>v.id),e=$('.pen .kucuk-y');if(y&&e)e.insertAdjacentHTML('afterend',`<div class="osb"><b>Çıkmış soru</b><p>${y}</p>${V.length?`<div class="sira">${V.map(v=>btn(`${v.b}: video`,`ckVid:${v.k}`,'kucb','oynat')).join('')}</div>`:''}</div>`);return r})(d9Ornek);
+d9Ornek=(f=>p=>{const r=f(p),y=osYil(p),V=(osV[p]||[]).slice(0,4).map(osVid).filter(v=>v.id),e=$('.pen .kucuk-y');if(y&&e)e.insertAdjacentHTML('afterend',`<div class="osb"><b>Çıkmış soru</b><p>${y}</p>${V.length?`<div class="sira">${V.map(v=>btn(`${v.b}: video`,`ckVid:${v.k}`,'kucb','oynat')).join('')}</div>`:''}</div>`);return r})(d9Ornek);
 /* çıkmış sorular sayfasında sorunun kendisi */
-const osCk=()=>{if(CK.b!=='S')return'';const x=osD[`${CK.y}-${CK.n}`];if(!x)return`<p class="bosy">${CK.y>=2022||CK.y===2018?'ÖSYM bu yıl sayısaldan yalnız birkaç soruyu açtı; bu soru açılanlar arasında değil.'+(ckV(ckA()).length?' Sorunun kendisini aşağıdaki videoda görebilirsin.':''):'Bu soru artık sınavda sorulmayan bir konudan.'}</p>`;return`${osYer(x)}<div class="sira ce">${btn('Bu soruyu çöz',`osCoz:${x.key}`,'ana')}${x.k.includes('_')?btn('Kalıbın çözümlü örneği',`osOr:${x.k}`,'ikin','ampul'):''}</div>`};
-const osDur=()=>API.web?'Soruların kendisi bilgisayarda ve basılı kâğıtta görünür.':osTam()?`${Object.keys(DGS.OS).length} yılın kitapçığı bu bilgisayarda hazır.`:`${osVar.size} / ${Object.keys(DGS.OS).length} yılın kitapçığı indi. ${btn('Kalanını indir','osInd','kucb','indir')}`;
+const osCk=()=>{if(CK.b!=='S')return'';const x=osD[`${CK.y}-${CK.n}`];if(!x)return`<p class="bosy">${CK.y>=2022?'ÖSYM bu yıl sayısaldan yalnız birkaç soruyu açtı; bu soru açılanlar arasında değil.'+(ckV(ckA()).length?' Sorunun kendisini aşağıdaki videoda görebilirsin.':''):'Bu soru artık sınavda sorulmayan bir konudan.'}</p>`;return`${osYer(x)}<div class="sira ce">${btn('Bu soruyu çöz',`osCoz:${x.key}`,'ana')}${x.k.includes('_')?btn('Kalıbın çözümlü örneği',`osOr:${x.k}`,'ikin','ampul'):''}</div>`};
+const osDur=()=>API.web?'Soruların kendisi bilgisayarda ve basılı kâğıtta görünür.':osTam()?`${osYL.length} yılın kitapçığı bu bilgisayarda hazır.`:`${osInen()} / ${osYL.length} yılın kitapçığı indi. ${btn('Kalanını indir','osInd','kucb','indir')}`;
 /* çıkmış sorulardan önce hazırlanmış, çözülmeye başlanmamış günlük sayısal kâğıdı isteyince yenilenir */
-const osEski=t=>t.d9b==='say'&&t.d9!=null&&!d9G[t.d9].o&&!t.os&&!t.ok&&!t.sr&&!t.sure&&osVar.size>0;
+const osEski=t=>t.d9b==='say'&&t.d9!=null&&!d9G[t.d9].o&&(!t.os||t.Q.some(q=>q.os&&osD[q.os].y<OSE))&&!t.ok&&!t.sr&&!t.sure&&osInen()>0;
 ACT.d9Yen=k=>{const t=kgG(k);if(!t||!osEski(t))return;delete S.kv['kagit_'+k];API.sil('kagit_'+k);d9KgtUret('say',t.d9);d9KgtPen(d9Bug().i===t.d9?'':t.d9);tost('Yeni kâğıt hazır. Eskisini bastıysan artık kullanma.')};

@@ -1,6 +1,3 @@
-- Günlük kâğıtta ve ekranda, bir kalıbın sorularından sonra ÖSYM'nin aynı kalıptan sorduğu gerçek sorular geliyor. Üstünde yılı ve numarası yazıyor: "2019-DGS, 14. soru".
-- 2012-2021 sayısal soruları tam (2018 dışında). 2018 ve 2022-2026'dan ÖSYM'nin açtığı sorular da var. Toplam 610 soru, yanıtları ÖSYM'nin anahtarından.
-- 2024 ve 2025'in öteki soruları için kâğıtta kare kod var; okutunca o soruyu çözen hocanın videosu açılıyor.
-- Çıkmış sorular sayfasında soruların kendisi görünüyor; istediğini tek tek çözebilirsin.
-- Kitapçıklar ÖSYM'nin sitesinden bir kez bilgisayarına iner (yaklaşık 30 MB). Çıkmış soruları görmek ve basmak için bilgisayarı kullan; optik formu telefondan okutabilirsin.
-- Daha önce hazırlanmış kâğıdı çözmeye başlamadıysan, yazdırma penceresinden çıkmış sorulu yenisini alabilirsin.
+- Çıkmış sorular artık yalnız son altı sınavdan geliyor (2021-2026). Daha eski yıllar kâğıtlardan ve Çıkmış sorular sayfasından çıkarıldı.
+- 2024 ve 2025 soruları kâğıtta kare kodla geliyor: okutunca o soruyu çözen hocanın videosu açılıyor. Bir kalıpta artık üçe kadar video var.
+- Eski yıllardan soru içeren ve çözmeye başlamadığın kâğıdı yazdırma penceresinden yenileyebilirsin.
