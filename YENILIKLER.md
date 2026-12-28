@@ -1,5 +1,2 @@
-- **DGS soru sırası:** ÖSYM’nin her yıl aynı sırada sorduğu tipler artık programın kendisi. 42 günde 2023–2026 sınavlarının sayısal soru sıralarını baştan sona çalışırsın; günde yaklaşık 15 sayısal, 10 sözel soru.
-- **Önce gerçeği, sonra benzeri:** Her sırada önce sınavın gerçek sorusu gelir (“2026-DGS, 1. soru” gibi yazar), hemen ardından aynı sorunun sayıları değişmiş hâlleri.
-- **Sayıları değişmiş DGS testi:** 50 soru, gerçek sınav sırasıyla. Yıl seçebilir ya da karışık çözebilirsin; her açışında sayılar değişir. Soru çöz bölümünde.
-- Gerçek sorular senin PDF’lerinden alınır. Uygulama onları İndirilenler, Masaüstü ve Belgeler klasörlerinde kendisi bulur; dosyalar bilgisayarından çıkmaz. Telefonda sayıları değişmiş hâlleri çözersin.
-- Eski 90 günlük program ve ilerlemen duruyor; Plan sayfasından tek düğmeyle dönebilirsin.
+- Yeni programa geçince gün sayısı artık sıfırlanmıyor: önceki programda çalıştığın günler de sayılıyor. Bir gün çalıştıysan “2. gün” yazar.
+- “Kaç günde ne biter” bölümündeki gün düğmeleri programın uzunluğuna göre geliyor.
