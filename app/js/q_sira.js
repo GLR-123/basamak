@@ -56,5 +56,5 @@ const s0=D.D90?D.D90.filter(Boolean).map(x=>x[2]):[],MS=[],GS=[];
 for(const e of[0,1]){const a=[],b=[48];for(let n=1;n<=27;n++)a.push(n);for(let n=28;n<=42;n++)b.push(n);b.push(b.shift());MS.push(...a.splice(0,2).map(n=>D.SRI(n,e)));while(a.length||b.length)for(const L of[a,b])if(L.length)MS.push(D.SRI(L.shift(),e))}
 const gs=[43,49,50,45,47,46,44];for(const[e,t]of[[0,1],[0,2],[1,1],[1,2],[0,3],[1,3]])for(const n of gs)GS.push(`${D.SRI(n,e)}:${t}`);
 const G=Array.from({length:42},(_,i)=>MS.splice(0,i>39?3:2));if(MS.length)throw Error('sıra dağılımı '+MS);
-D.D42=[];G.forEach((g,i)=>{const t=[1,3,7].filter(d=>i-d>=0).map((d,j)=>`${G[i-d][(i+j)%G[i-d].length]}:${700000+i*10+j}`);D.D42.push([g.join(' '),t.join(' '),s0[i]||'',GS[i]]);if(i%6===5)D.D42.push(0)});
+D.D42=[];G.forEach((g,i)=>{/* karma: dünün iki sırası, üç ve yedi gün öncekiler; ilk günlerde dünden ikişer */const t=(i<3?[1,1,...(i>1?[2]:[])]:[1,3,7]).filter(d=>i-d>=0).flatMap(d=>G[i-d].slice(0,2)).map((p,j)=>`${p}:${700000+i*10+j}`);D.D42.push([g.join(' '),t.join(' '),s0[i]||'',GS[i]]);if(i%6===5)D.D42.push(0)});
 })();

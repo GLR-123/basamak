@@ -1,4 +1,4 @@
-- **Geometri ayrı bölüm:** Her gün sayısal, geometri ve sözel ayrı ayrı gelir; her birinin kendi kâğıdı ve optik formu var. Bugünden başlıyor.
-- **Konu çalışmadan geometri:** Sınavda 50 sorunun 7’si geometri. Her gün bunlardan biri: üç kısa kural, iki çözümlü örnek, sonra gerçek soru ve sayıları değişmiş benzerleri. Aynı tip aralıklarla üç kez döner.
-- **Geometri testi:** Son dört sınavın 28 geometri sorusu, sayıları değişmiş. Soru çöz bölümünde.
-- Günde iki sayısal sıra, bir geometri sırası var; program 49 gün oldu. Çözdüklerin sayılmaya devam eder, önceden bastığın kâğıtlar da okunur.
+- **Oturmayan geri gelir:** Bir soru tipinde son 5 sorunun 4’ünü doğru yapamadıysan, oturana kadar sonraki günlerin kâğıdına üçer soru eklenir. Bildiklerini hızlı geçersin, zorlandıkların tekrar gelir.
+- **Daha çok tekrar:** Sayısal kâğıtta yeni 10 sorunun yanına dünden, üç gün ve bir hafta öncesinden 4–6 soru gelir.
+- **Gün bitince ne yapmalı:** Hepsi oturduysa yarının işine geçmeni, oturmayan varsa önce onu çözmeni söyler.
+- **Geometri ayrı bölüm:** Her gün üç kısa kural, iki çözümlü örnek, sonra gerçek soru ve sayıları değişmiş benzerleri. Kendi kâğıdı ve optik formu var. Soru çöz bölümünde 28 soruluk geometri testi de var.
