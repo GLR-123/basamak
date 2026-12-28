@@ -1,5 +1,6 @@
-- Yanlış tekrarında artık aynı soru değil, aynı sorunun sayıları değişmiş hâli geliyor. Yanıtı ezberlemek işe yaramıyor, yolu bilmek gerekiyor. Kâğıda basılan yanlışlarda da böyle.
-- Sayısal çözümlerin altında “Neden böyle?” kutusu var: yolun neden işe yaradığını anlatıyor, küçük bir “Kendini dene” sorusu soruyor.
-- “Ben anlatayım, koç dinlesin” düğmesiyle soruyu sen anlatıyorsun, koç eksik kalan yeri gösteriyor.
-- Koç, kuralın neden doğru olduğunu da açıklıyor ve çözümden sonra sayısı değişmiş küçük bir soru soruyor.
-- Puan hedefi sayfasına %50 indirimli, ücretli ve Kıbrıs programları, yaklaşık sıralama ve 2026 puanınla karşılaştırma eklendi. 4’lük ortalama daha doğru çevriliyor.
+- Günün işi artık yalnız sayısal. Geometri, günlük problem ve sözel “Ekstra” bölümünde duruyor; yapmasan da günün tamam sayılıyor, sorular orada bekliyor.
+- “Rapor ve ilerleme” sayfasında ilerleme tablon var: her konuda kaç soru çözdüğün, yüzde kaçını bildiğin ve bunun DGS’de yaklaşık kaç net getirdiği.
+- Haftanın sınavı: o hafta çalıştığın soru tiplerinden, sayıları değişmiş birer soru. Yazdırabilir ya da ekranda çözebilirsin.
+- Tablo iyi gideni sayıyla söylüyor, eksiği de “Dost acı söyler” diye açıkça yazıyor.
+- Yanlış tekrarında aynı soru değil, sayıları değişmiş hâli geliyor. Çözümlerin altında “Neden böyle?” kutusu var.
+- Puan hedefinde %50 indirimli, ücretli ve Kıbrıs programları da var.
