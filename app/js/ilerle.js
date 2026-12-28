@@ -1,12 +1,12 @@
 /* İlerleme tablosu, haftanın sınavı ve açık yorum. Ayrıca saklanan bir şey yok: hepsi S.cz ve S.dn kayıtlarından çıkar.
    Net tahmini: DGS’nin 50 sayısal sırasının her biri için son 10 yanıt, (doğru − yanlış/4) / (yanıt + 2). Az soruyla yüksek net yazılmasın diye 2 eklenir.
-   Hiç çözülmemiş sırada konunun ortalamasının yarısı, konu da çözülmediyse sıfır sayılır. */
+   Hiç görülmemiş sırada net sıfırdır; yalnız o konu ayrıca en az 5 soruyla çalışıldıysa konu ortalamasının yarısı sayılır. */
 const ILG={mat:'Matematik',prob:'Problem ve mantık',geo:'Geometri',tr:'Sözel'};
 const ilOr=(L,on)=>{const S1=L.slice(-20),o=ozet(S1);return Math.max(0,(o.d-o.y/4)/(o.n+on))};
-function ilHes(son=gunS()){const k=son+S.cz.length;if(ilHes.L!==S.cz){ilHes.L=S.cz;ilHes.m={}}if(ilHes.m[k])return ilHes.m[k];const T={},N={};
-for(const x of S.cz){if(x.mode==='cerez'||x.gun>son||!DGS.T[x.topic])continue;(T[x.topic]=T[x.topic]||[]).push(x);const n=DGS.SRN(x.pid);if(n)(N[n]=N[n]||[]).push(x)}
+function ilHes(son=gunS()){const k=son+S.cz.length;if(ilHes.L!==S.cz){ilHes.L=S.cz;ilHes.m={}}if(ilHes.m[k])return ilHes.m[k];const T={},N={},U={};
+for(const x of S.cz){if(x.mode==='cerez'||x.gun>son||!DGS.T[x.topic])continue;(T[x.topic]=T[x.topic]||[]).push(x);const n=DGS.SRN(x.pid);n?(N[n]=N[n]||[]).push(x):(U[x.topic]=U[x.topic]||[]).push(x)}
 const K={};for(const t in DGS.T){const o=ozet(T[t]||[]),s=DGS.T[t].g==='tr';K[t]={t,g:DGS.T[t].g,n:o.n,d:o.d,s:s?DGS.T[t].w:0,net:s?DGS.T[t].w*ilOr(T[t]||[],8):0}}
-let gor=0;for(let n=1;n<=50;n++){const t=DGS.byId[DGS.SRI(n,0)].topic,L=N[n];K[t].s++;if(L)gor++;K[t].net+=L?ilOr(L.slice(-10),2):ilOr(T[t]||[],4)/2}
+let gor=0;for(let n=1;n<=50;n++){const t=DGS.byId[DGS.SRI(n,0)].topic,L=N[n];K[t].s++;if(L)gor++;K[t].net+=L?ilOr(L.slice(-10),2):U[t]?.length>=5?ilOr(U[t],4)/2:0}
 const f=g=>Object.values(K).filter(x=>g(x.g)).reduce((a,x)=>a+x.net,0);return ilHes.m[k]={K,gor,say:f(g=>g!=='tr'),soz:f(g=>g==='tr')}}
 /* bu hafta ve önceki haftanın sonu */
 const ilHf=()=>{const h=pzt(gunS());return{h,L:S.cz.filter(x=>x.gun>=h&&x.mode!=='cerez'),once:ilHes(ekle(h,-1)),simdi:ilHes()}};

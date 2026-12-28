@@ -1,6 +1,5 @@
-- Mimarlık tabanları artık ÖSYM'nin kendi dosyalarından: 2026'da öğrenci alan 130 programın hepsi, son yılların puanlarıyla. Her okulun yanında girmek için gereken sayısal net yazıyor.
-- Okul arayıp “Hedef yap” diyebilirsin. Çalışman o okulun en zor yılındaki nete göre ayarlanır; seçmezsen hedef 35 net.
-- Her güne süreli “Hız turu” eklendi: 10 soru, 20 dakika. 7 doğru yaptıkça süre 15 dakikaya kadar kısalıyor. Yazdırılabiliyor.
-- Plan sayfasında hedef nete giden takvim var: hangi tarihte denemede kaç net görmen gerektiği, tutup tutmadığı.
-- Program bittikten sonra da sınava kadar her günün işi hazır: yarım sınav, hız turu, oturmayanlar ve pazar günü tam deneme.
-- Geometri, günlük problem ve sözel ekstra; ilerleme tablon ve haftanın sınavı “Rapor ve ilerleme” sayfasında.
+- Tahmini net düzeltildi. Eskiden hiç çözmediğin konulara da net yazıyordu; artık yalnız çözdüğün soru tiplerinden hesaplanıyor. Eski günlerin grafiği de düzeldi.
+- Ana ekran yenilendi: sınavın 50 sorusu kutu kutu duruyor, çalıştıkça boyanıyor. Yeşil oturdu, sarı çalışıyorsun demek.
+- “Emeğin” kartında bugünkü sorun, toplamın, günlük rekorun ve düzelttiğin yanlışlar var. Hedefini üç gün üst üste tutturunca bir üst hedef önerilir.
+- Yanlışlarında “Anladım, dene” düğmesi var: aynı sorunun sayıları değişmiş hâli gelir, doğru çözersen yanlış “Düzelttin” olur.
+- Mimarlık tabanları, hedef okul, hız turu ve net takvimi 1.27'den beri burada.
