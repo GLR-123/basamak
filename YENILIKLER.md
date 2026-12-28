@@ -1,3 +1,4 @@
-- Kâğıtta boş bıraktığın bölüm (örneğin geometri) artık “çözüldü” ya da “yanlış” sayılmıyor; bekliyor. Çözünce aynı çıktıyı yeniden okutman yeterli. Daha önce böyle işlenen kâğıtlar kendiliğinden onarılır.
-- Bitirdiğin bölüm için “Kâğıdın hazır” yazısı çıkmıyor.
-- Kâğıtta işlem boşluğu sorunun uzunluğuna göre; “Soru aralığı” seçimi yazdırma penceresinde.
+- Koça sorduğun sorular artık not ediliyor. Hangi günün hangi sorusu olduğunu koç kendisi buluyor; söylemen gerekmiyor.
+- Sorduğun kâğıt sorusu yanlış defterine eklenir ve ertesi günkü tekrarda yeniden gelir.
+- Ertesi gün ana ekranda “Koça sormuştun, hatırlıyor musun?” çıkar; benzerini çözebilirsin.
+- “Günlerim ve rapor” sayfasında “Koça sordukların” bölümü var.

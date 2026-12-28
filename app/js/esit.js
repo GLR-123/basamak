@@ -2,7 +2,7 @@
    Çözülen sorular ve denemeler toplanır; ayar, defter, plan gibi kayıtlarda en son değişen kazanır; XP ve süre cihazların toplamıdır. */
 const ES={ac:false,d:null,cal:false,hata:'',son:0};
 const ES_YEREL=new Set(['mod','renk','yan','olcek','menu','sakin','arka','tema','bildirim','acilis']);
-const ES_MAP=['fav','konu','net','rozet','hk','plan','ayar','hedef','ders','bildir'];
+const ES_MAP=['fav','konu','net','rozet','hk','plan','ayar','hedef','ders','bildir','sordu'];
 const ES_TEK=['gdeg','koc','aisif'];const esStr=v=>JSON.stringify(v),esH=s=>hsh(s)+'.'+s.length,esG=()=>gunS();
 /* yerel durumu yollara aç: yol -> değer */
 function esAnahtar(k,v){const o={};if(k==='paket'){for(const q of v||[])o['paket/'+anh(q)]=q;return o}if(ES_MAP.includes(k)){for(const a in v||{}){if(k==='ayar'&&ES_YEREL.has(a))continue;if(k==='plan'&&a>esG())continue;if(v[a]!==undefined)o[k+'/'+a]=v[a]}return o}if(/^(kagit_|ck_)/.test(k)||ES_TEK.includes(k))o['tek/'+k]=v;return o}

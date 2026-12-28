@@ -36,6 +36,7 @@ pKarne=function(){const[a,b]=gcAra(),g=gunS(),bs=gcBas(),k=GC.s==='ozel'?'':GC.k
 <section class="kart" id="gcrap"><h2>Ne yaptın?</h2><div class="seg">${gcSec().filter(([x,,,s])=>x==='bugun'||x==='bas'||x==='hafta'||s>=bs).map(([x,t])=>`<button class="${x===k?'on':''}" data-do="gcS:${x}" aria-pressed="${x===k}">${t}</button>`).join('')}</div>
 <div class="gct"><label class="alan">Başlangıç<input type="date" id="gca" value="${a}" max="${g}"></label><label class="alan">Bitiş<input type="date" id="gcb" value="${b>g?g:b}" max="${g}"></label></div>
 <h3>${gcYaz(a,b)}</h3>${gcRapor(a,b)}${gcGunler(a,b)}</section>
+${soRap(a,b)}
 ${gcIleri()}${gcHaftalar()}</div>`};
 pKarne.sonra=()=>{for(const[id,k]of[['#gca','a'],['#gcb','b']]){const e=$(id);if(e)e.onchange=()=>{if(!e.value)return;let a=$('#gca').value,b=$('#gcb').value;if(a>b)k==='a'?b=a:a=b;Object.assign(GC,{s:'ozel',a,b});gcCiz()}}};
 const gcCiz=()=>{const e=$('.ana-k'),y=e?.scrollTop||0;ciz();if($('.ana-k'))$('.ana-k').scrollTop=y};
