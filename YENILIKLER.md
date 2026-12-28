@@ -1,4 +1,4 @@
-- **Günlerim ve rapor:** Menüde “Rapor ve ilerleme”. Ne zaman başladığın yazar; dün, bu hafta, geçen hafta ya da seçtiğin tarihler arasında ne yaptığını gün gün görürsün. Çözdüğün sorunun numarasına basınca soru ve çözümü açılır.
-- **Kısa haftalık rapor:** Kaç soru çözdün, kaçı doğru, hangi konulara çalıştın, hangisi daha çok soru istiyor.
-- **Böyle devam edersen:** Hangi haftanın sonunda DGS’nin hangi sorularını öğrenmiş olacağın, tarihi ve yaklaşık net hedefiyle.
-- Ana ekrandaki gün şeridinde artık önceki günler de var. “Haftalık karne” ve “Kaç günde ne biter” bu sayfada birleşti.
+- **Geometri ayrı bölüm:** Her gün sayısal, geometri ve sözel ayrı ayrı gelir; her birinin kendi kâğıdı ve optik formu var. Bugünden başlıyor.
+- **Konu çalışmadan geometri:** Sınavda 50 sorunun 7’si geometri. Her gün bunlardan biri: üç kısa kural, iki çözümlü örnek, sonra gerçek soru ve sayıları değişmiş benzerleri. Aynı tip aralıklarla üç kez döner.
+- **Geometri testi:** Son dört sınavın 28 geometri sorusu, sayıları değişmiş. Soru çöz bölümünde.
+- Günde iki sayısal sıra, bir geometri sırası var; program 49 gün oldu. Çözdüklerin sayılmaya devam eder, önceden bastığın kâğıtlar da okunur.

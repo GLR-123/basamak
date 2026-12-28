@@ -50,8 +50,11 @@ D.SRA=[0,['Merdivenli kesir işlemi','rs','Merdivenli kesir işlemi','rs',1],['�
 let yil=0;const iki=n=>String(n).padStart(2,'0');D.SRN=p=>/^\w+_s[rt]\d\d$/.test(p||'')?+p.slice(-2):0;D.SRI=(n,e)=>`${D.SRA[n][e?3:1]}_s${e?'t':'r'}${iki(n)}`;D.SRY=u=>{const[p,t]=u.split(':'),n=D.SRN(p);return n?(p.at(-3)==='r'?2026:2024)-t%2:0};
 for(let n=1;n<=50;n++)for(const e of[0,1]){const A=D.SRA[n],b=e?2024:2026;D.P(A[e?3:1],`s${e?'t':'r'}${iki(n)}`,A[4],`${n}. soru: ${A[e?2:0]}`,r=>SR[b-yil][n](r),{kamp:true,osym:true,sira:n})}
 D.make=(f=>(id,s)=>{if(!D.SRN(id))return f(id,s);yil=s%2;const q=f(id,s);q.sy=D.SRY(q.uid);q.q=`*(${q.sy}-DGS ${D.SRN(id)}. sorunun sayıları değişmiş hâli)*\n\n`+q.q;return q})(D.make);
-/* 42 günlük program: her gün iki ya da üç sıra; yedinci günler ölçüm. Yayımlandıktan sonra değiştirme. */
-const G=[],s0=D.D90?D.D90.filter(Boolean).map(x=>x[2]):[];const on=[],ar=[];for(let n=1;n<=27;n++)on.push(n);for(let n=43;n<=50;n++)ar.push(n);for(let n=28;n<=42;n++)ar.push(n);
-for(const e of[0,1]){const a=on.slice(),b=ar.slice();for(let g=0;g<18;g++){const k=[];k.push(...a.splice(0,g<9?2:1),...b.splice(0,g<9||g>13?1:2));G.push({k:k.map(n=>D.SRI(n,e))})}if(a.length||b.length)throw Error('sıra dağılımı '+a+' / '+b)}
-D.D42=[];G.forEach((g,i)=>{const t=[1,3,7].filter(d=>i-d>=0).map((d,j)=>{const K=G[i-d].k;return`${K[(i+j)%K.length]}:${700000+i*10+j}`});D.D42.push([g.k.join(' '),t.join(' '),s0[i]||'']);if(i%6===5)D.D42.push(0)});
+/* 49 günlük program: her gün iki sayısal sıra, bir geometri sırası, sözel; yedinci günler ölçüm. Geometri (43–47, 49, 50) ayrı ilerler ve aralıklı üç tur döner.
+   Yayımlandıktan sonra değiştirme. Satır: [sayısal kalıplar, karma, sözel, geometri kalıbı:tur] */
+const s0=D.D90?D.D90.filter(Boolean).map(x=>x[2]):[],MS=[],GS=[];
+for(const e of[0,1]){const a=[],b=[48];for(let n=1;n<=27;n++)a.push(n);for(let n=28;n<=42;n++)b.push(n);b.push(b.shift());MS.push(...a.splice(0,2).map(n=>D.SRI(n,e)));while(a.length||b.length)for(const L of[a,b])if(L.length)MS.push(D.SRI(L.shift(),e))}
+const gs=[43,49,50,45,47,46,44];for(const[e,t]of[[0,1],[0,2],[1,1],[1,2],[0,3],[1,3]])for(const n of gs)GS.push(`${D.SRI(n,e)}:${t}`);
+const G=Array.from({length:42},(_,i)=>MS.splice(0,i>39?3:2));if(MS.length)throw Error('sıra dağılımı '+MS);
+D.D42=[];G.forEach((g,i)=>{const t=[1,3,7].filter(d=>i-d>=0).map((d,j)=>`${G[i-d][(i+j)%G[i-d].length]}:${700000+i*10+j}`);D.D42.push([g.join(' '),t.join(' '),s0[i]||'',GS[i]]);if(i%6===5)D.D42.push(0)});
 })();
