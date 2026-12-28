@@ -56,5 +56,11 @@ const s0=D.D90?D.D90.filter(Boolean).map(x=>x[2]):[],MS=[],GS=[];
 for(const e of[0,1]){const a=[],b=[48];for(let n=1;n<=27;n++)a.push(n);for(let n=28;n<=42;n++)b.push(n);b.push(b.shift());MS.push(...a.splice(0,2).map(n=>D.SRI(n,e)));while(a.length||b.length)for(const L of[a,b])if(L.length)MS.push(D.SRI(L.shift(),e))}
 const gs=[43,49,50,45,47,46,44];for(const[e,t]of[[0,1],[0,2],[1,1],[1,2],[0,3],[1,3]])for(const n of gs)GS.push(`${D.SRI(n,e)}:${t}`);
 const G=Array.from({length:42},(_,i)=>MS.splice(0,i>39?3:2));if(MS.length)throw Error('sıra dağılımı '+MS);
-D.D42=[];G.forEach((g,i)=>{/* karma: dünün iki sırası, üç ve yedi gün öncekiler; ilk günlerde dünden ikişer */const t=(i<3?[1,1,...(i>1?[2]:[])]:[1,3,7]).filter(d=>i-d>=0).flatMap(d=>G[i-d].slice(0,2)).map((p,j)=>`${p}:${700000+i*10+j}`);D.D42.push([g.join(' '),t.join(' '),s0[i]||'',GS[i]]);if(i%6===5)D.D42.push(0)});
+/* günlük problem: her gün bir konudan kolaydan zora dört normal soru, ardından dört DGS problemi. Sayıları sabit tohumdan gelir; kâğıtta ve ekranda aynıdır */
+const PT='sk sk yz sk ys hr sk yz sk kz gt hr sk ys ih sk yz gt sk hr sk ys kz yz sk sk gt hr kz ys yz sk ih hr kr sk sk ys kz yz hr gt'.split(' '),PH={},PI={};
+for(const p of D.D90.filter(Boolean).flatMap(r=>r[0].split(' '))){const P=D.byId[p];if(P&&PT.includes(P.topic)&&!(PH[P.topic]=PH[P.topic]||[]).includes(p))PH[P.topic].push(p)}
+for(const t in PH)PH[t]=PH[t].map((p,i)=>[p,i]).sort((a,b)=>D.byId[a[0]].lv-D.byId[b[0]].lv||a[1]-b[1]).map(x=>x[0]);
+const DP=[];for(let n=17;n<=21;n++)DP.push(D.SRI(n,0),D.SRI(n+1,1));for(const n of[30,34,28,32,35,31,29,36,33])DP.push(D.SRI(n,0));for(const n of[17,28,30,29,31])DP.push(D.SRI(n,1));
+const prb=i=>{const t=PT[i],H=PH[t],s=PI[t]||0;PI[t]=s+4;return[...[0,1,2,3].map(j=>H[(s+j)%H.length]),...[0,1,2,3].map(j=>DP[(i*4+j)%DP.length])].map((p,j)=>`${p}:${800000+i*10+j+(Math.floor(i/6)%2)}`).join(' ')};
+D.D42=[];G.forEach((g,i)=>{/* karma: dünün iki sırası, üç ve yedi gün öncekiler; ilk günlerde dünden ikişer */const t=(i<3?[1,1,...(i>1?[2]:[])]:[1,3,7]).filter(d=>i-d>=0).flatMap(d=>G[i-d].slice(0,2)).map((p,j)=>`${p}:${700000+i*10+j}`);D.D42.push([g.join(' '),t.join(' '),s0[i]||'',GS[i],prb(i)]);if(i%6===5)D.D42.push(0)});
 })();

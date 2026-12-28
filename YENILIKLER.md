@@ -1,4 +1,5 @@
-- **Oturmayan geri gelir:** Bir soru tipinde son 5 sorunun 4’ünü doğru yapamadıysan, oturana kadar sonraki günlerin kâğıdına üçer soru eklenir. Bildiklerini hızlı geçersin, zorlandıkların tekrar gelir.
-- **Daha çok tekrar:** Sayısal kâğıtta yeni 10 sorunun yanına dünden, üç gün ve bir hafta öncesinden 4–6 soru gelir.
-- **Gün bitince ne yapmalı:** Hepsi oturduysa yarının işine geçmeni, oturmayan varsa önce onu çözmeni söyler.
-- **Geometri ayrı bölüm:** Her gün üç kısa kural, iki çözümlü örnek, sonra gerçek soru ve sayıları değişmiş benzerleri. Kendi kâğıdı ve optik formu var. Soru çöz bölümünde 28 soruluk geometri testi de var.
+- Her güne artı bir “Günlük problem” kâğıdı eklendi: 4 normal problem ve 4 DGS tipi problem. Problemler normal programda da duruyor.
+- Problem kâğıdı artı iştir; çözmediğin gün de günün tamamlanmış sayılır.
+- Yazdırma penceresine “Hepsini yazdır” geldi: sayısal, geometri, problem ve sözel tek seferde çıkar.
+- Denemeler artık pazar günleri. O pazar uygun değilsen “Gelecek pazara bırak” diyebilirsin.
+- 4. ve 7. denemeler 100 soruluk tam denemedir.
