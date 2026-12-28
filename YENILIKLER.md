@@ -1,3 +1,3 @@
-- Kâğıtta her sorunun altındaki işlem boşluğu artık sorunun uzunluğuna göre ayarlanıyor: kısa işlemlerde az, problemde daha çok, sözelde yok. Aynı sayfaya daha çok soru sığıyor.
-- Yazdırma penceresinde “Soru aralığı” seçimi var: Sık, Normal, Geniş.
-- Güncelleme inerken “Neler yeni?” artık takılmıyor.
+- Kâğıtta boş bıraktığın bölüm (örneğin geometri) artık “çözüldü” ya da “yanlış” sayılmıyor; bekliyor. Çözünce aynı çıktıyı yeniden okutman yeterli. Daha önce böyle işlenen kâğıtlar kendiliğinden onarılır.
+- Bitirdiğin bölüm için “Kâğıdın hazır” yazısı çıkmıyor.
+- Kâğıtta işlem boşluğu sorunun uzunluğuna göre; “Soru aralığı” seçimi yazdırma penceresinde.

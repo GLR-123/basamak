@@ -1,7 +1,7 @@
 /* 1.15: ana ekranda gün gezme, yanlış ve telafi kâğıdı, kâğıtta süre, kare kod, çalışılamayan gün */
 const SITE='https://glr-123.github.io/basamak/';
 /* yalnız önizlenen kâğıt "bekleyen" sayılmaz; yazdırılınca sayılır */
-const kgBas=t=>{if(t?.on){delete t.on;put('kagit_'+t.kod,t)}return t};
+const kgBas=t=>{if(t?.esk&&!t.bs){t.bs=1;put('kagit_'+t.kod,t)}if(t?.on){delete t.on;put('kagit_'+t.kod,t)}return t};
 /* ---- ana ekranda günler ---- */
 const gnAd=i=>{const b=d9Bug(),n=fark(gunS(),gnT(i));return i===b.i?'Bugün':n===1?'Yarın':`${gunK(gnT(i))} ${+gnT(i).slice(8)}`};
 function d9Serit(b){const L=[b.i,...d9Ord().sn].slice(0,8);return`<div class="d9s" role="group" aria-label="Günler">${L.map(i=>`<button class="${(D9.gz??b.i)===i?'on':''}" data-do="d9Gz:${i}" aria-pressed="${(D9.gz??b.i)===i}"><b>${gnAd(i)}</b><span>${d9G[i].o?'Deneme':gnS(i)+'. gün'}</span></button>`).join('')}</div>`}

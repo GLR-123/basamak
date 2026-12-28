@@ -18,13 +18,13 @@ API=Object.assign(Object.create(null),_ham,{put:(k,v)=>{const r=_ham.put(k,v);es
 planYap=(f=>function(){_esO=1;try{return f()}finally{_esO=0}})(planYap);
 /* --- dosyalar --- */
 const czK=x=>x.ts+'|'+x.uid+'|'+(x.ok0??x.ok);const CZ=['ts','gun','topic','pid','uid','lv','ok','ms','ipucu','mode','err'];
-function esDosyalar(){const id=ES.d.id,F={},p='cihaz/'+id+'/';const ay={};for(const x of S.cz)if(!x.cih)(ay[x.gun.slice(0,7)]=ay[x.gun.slice(0,7)]||[]).push(CZ.map(k=>k==='ipucu'?(x[k]?1:0):k==='ok'?x.ok0??x.ok:x[k]??''));for(const a in ay)F[p+`cz-${a}.json`]=esStr(ay[a]);
+function esDosyalar(){const id=ES.d.id,F={},p='cihaz/'+id+'/';const ay={};for(const x of [...S.cz,...S.czG].sort((a,b)=>a.ts-b.ts))if(!x.cih)(ay[x.gun.slice(0,7)]=ay[x.gun.slice(0,7)]||[]).push(CZ.map(k=>k==='ipucu'?(x[k]?1:0):k==='ok'?x.ok0??x.ok:x[k]??''));for(const a in ay)F[p+`cz-${a}.json`]=esStr(ay[a]);
 const P=Array.from({length:16},()=>({})),L=esHepsi();for(const y of Object.keys(ES.d.g).sort()){const e=ES.d.g[y];if(!e.b)continue;P[hsh(y)%16][y]=e.s?[e.t]:[e.t,L[y]]}P.forEach((o,i)=>{const y=p+`k-${i.toString(16)}.json`;if(Object.keys(o).length||ES.d.agac[y])F[y]=esStr(o)});
 F[p+'ozet.json']=esStr({v:1,ad:ES.d.ad,c:{tur:esTurAd(),son:ES.d.nb||0},say:ES.d.say,gor:ES.d.gor,dn:S.dn.filter(d=>!d.cih)});return F}
 async function esSha(s){const e=new TextEncoder(),b=e.encode(s),h=e.encode(`blob ${b.length}\0`),u=new Uint8Array(h.length+b.length);u.set(h);u.set(b,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',u))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const esCoz=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 /* --- birleştir --- */
-function esBirlestir(F){const D={kv:new Set,df:[],dfs:[],cz:[],dn:[]};const var1=new Set(S.cz.map(czK)),var2=new Set(S.dn.map(d=>d.ts));let sayD=false;
+function esBirlestir(F){const D={kv:new Set,df:[],dfs:[],cz:[],dn:[]};const var1=new Set([...S.cz,...S.czG].map(czK)),var2=new Set(S.dn.map(d=>d.ts));let sayD=false;
 for(const[yol,s]of F){let j;try{j=JSON.parse(s)}catch{continue}const m=/^cihaz\/([\w-]+)\/(.+)\.json$/.exec(yol);if(!m)continue;const[,cih,ad]=m,ben=cih===ES.d.id;
 if(ad.startsWith('cz-')){for(const r of j){const x=Object.fromEntries(CZ.map((k,i)=>[k,r[i]]));x.ipucu=!!x.ipucu;if(!DGS.T[x.topic]||typeof x.ts!=='number'||var1.has(czK(x)))continue;var1.add(czK(x));x.cih=ben?'':cih;D.cz.push(x)}}
 else if(ad==='ozet'){for(const d of j.dn||[])if(d&&!var2.has(d.ts)){var2.add(d.ts);D.dn.push(ben?d:{...d,cih})}if(ben){for(const k in j.say||{})if((j.say[k]||0)>(ES.d.say[k]||0)){ES.d.say[k]=j.say[k];sayD=true}}else{ES.d.dig[cih]=j.say||{};{const yeni=!(cih in ES.d.adlar);ES.d.adlar[cih]=String(j.ad||'Cihaz').slice(0,40);const c=j.c||{};(ES.d.cih=ES.d.cih||{})[cih]={tur:String(c.tur||'').slice(0,40),son:typeof c.son==='number'?Math.min(c.son,Date.now()):0};if(yeni&&ES.son)tost(`${esc(ES.d.cih[cih].tur||ES.d.adlar[cih])} bağlandı.`)}sayD=true}for(const h of j.gor||[])if(!ES.gs.has(h)){ES.gs.add(h);S.kv.gor.push(h);D.kv.add('gor')}}

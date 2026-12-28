@@ -1,7 +1,7 @@
 /* Optik okut: formun fotoğrafı çekilir, hangi kâğıt olduğunu form söyler, sonuç ekrana gelir */
 const OK={is:0,r:null};
-const okBek=()=>kgHepsi().filter(t=>!t.ok&&!t.on);
-const okAd=t=>{const B=kgBol(t)?.filter(b=>!t.par?.[b.k]);return`${t.Q.length} soru, kod ${kgKisa(t.kod)}${B?.length===1?`, ${B[0].ad.toLocaleLowerCase('tr')} bekliyor`:''}`};
+const okBek=()=>kgHepsi().filter(t=>!t.ok&&!t.on&&!d9Fazla(t));
+const okAd=t=>{const B=kgBol(t)?.filter(b=>!t.par?.[b.k]);return`${t.Q.length} soru, ${boAd(t)||`kod ${kgKisa(t.kod)}`}${B?.length===1?`, ${B[0].ad.toLocaleLowerCase('tr')} bekliyor`:''}`};
 function pOptik(){const L=okBek(),E=kgHepsi().filter(t=>t.ok||t.par&&Object.values(t.par).some(p=>!p.tas)).sort((a,b)=>String((b.ok||{}).g||'').localeCompare(String((a.ok||{}).g||''))||b.ts-a.ts).slice(0,5),bagli=!API.web||ES.ac;
 return`<div class="syf"><header class="bas"><div><h1>Optik okut</h1><p>Formun fotoğrafını çek, doğru ve yanlışların ekrana gelsin.</p></div></header>
 ${L.length?`<section class="kart okk"><button class="okb" data-do="okCek" ${OK.is?'disabled':''}>${ic('kamera')}<b>${OK.is?'Okunuyor':API.web?'Fotoğraf çek':'Fotoğraf seç'}</b><span>Dört köşedeki siyah kareler görünsün; düz ve aydınlık olsun.</span></button>${API.web?btn('Galeriden seç','okSec','ikin genis'):''}</section>`:''}${API.web?`<section class="kart yatay"><div><h2>Kâğıttaki kare kod</h2><p>Takıldığın kalıbın yanındaki kodu çek, çözümlü örneği açılsın.</p></div>${btn('Kare kodu çek','okKare','ikin','kamera')}</section><input type="file" id="okq" accept="image/*" capture="environment" hidden>`:''}
@@ -12,7 +12,7 @@ pOptik.sonra=()=>{for(const k of['#oki','#oks']){const e=$(k);if(e)e.onchange=()
 async function okOku(f){if(!f||OK.is)return;if(!f.type.startsWith('image/'))return tost('Bir fotoğraf seç.','hat');OK.is=1;ciz();let r,h='';await new Promise(z=>setTimeout(z,30));
 try{r=OMR.oku(...await griAl(f,1700),50);if(r.hata&&okBek().some(t=>t.dnm)){const d=OMRD.oku(...await griAl(f,2300));if(!d.hata)r={...d,dnm:1}}h=r.hata||''}catch(e){h=e.message||'Fotoğraf okunamadı.'}
 OK.is=0;if(SF==='optik')ciz();if(h)return tost(esc(h),'hat');const T=kgHepsi();
-if(!r.dnm&&r.kno!=null){const t=T.find(t=>!t.dnm&&OMR.kno(t.kod)===r.kno);if(t?.ok)return tost(`“${esc(t.ad)}” kâğıdının sonucu zaten işlendi: ${t.ok.d} doğru, ${t.ok.y} yanlış.`);if(t)return okAc(t.kod,r);return tost(API.web?'Bu kâğıt henüz telefona gelmedi. Bilgisayarda uygulamayı aç, biraz sonra yeniden dene.':'Bu kâğıt bu uygulamada bulunamadı.','hat')}
+if(!r.dnm&&r.kno!=null){const t=T.find(t=>!t.dnm&&OMR.kno(t.kod)===r.kno);{const z=t?.ok&&boBul(t);if(z)return okAc(z.kod,boEs(z,r))}if(t?.ok)return tost(`“${esc(t.ad)}” kâğıdının sonucu zaten işlendi: ${t.ok.d} doğru, ${t.ok.y} yanlış.`);if(t)return okAc(t.kod,r);return tost(API.web?'Bu kâğıt henüz telefona gelmedi. Bilgisayarda uygulamayı aç, biraz sonra yeniden dene.':'Bu kâğıt bu uygulamada bulunamadı.','hat')}
 /* numarasız eski form: tek aday varsa o, yoksa sor. Formda işaretli son sorudan kısa kâğıtlar elenir */
 const son=r.dnm?0:r.a.reduce((m,x,i)=>x!=null?i+1:m,0),K=okBek().filter(t=>!t.dnm===!r.dnm&&t.Q.length>=son);if(!K.length)return tost('Bu forma uyan bekleyen kâğıt yok.','hat');if(K.length===1)return okAc(K[0].kod,r);OK.r=r;pencereAc(`<h2>Bu form hangi kâğıdın?</h2><p>Formun altındaki kâğıt koduna bak.</p><ul class="gl">${K.map(t=>`<li><div><b>${esc(t.ad)}</b><span>${okAd(t)}</span></div>${btn('Bu','okBu:'+t.kod,'kucb')}</li>`).join('')}</ul><div class="sira son">${btn('Vazgeç','kapat','ikin')}</div>`,'kucuk')}
 const okAc=(kod,r)=>{if(d9On()&&kgG(kod).d9!=null)BG.on=1;ygAc(kod,r)};
