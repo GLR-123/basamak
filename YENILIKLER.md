@@ -1,2 +1,4 @@
-- Yeni programa geçince gün sayısı artık sıfırlanmıyor: önceki programda çalıştığın günler de sayılıyor. Bir gün çalıştıysan “2. gün” yazar.
-- “Kaç günde ne biter” bölümündeki gün düğmeleri programın uzunluğuna göre geliyor.
+- **Günlerim ve rapor:** Menüde “Rapor ve ilerleme”. Ne zaman başladığın yazar; dün, bu hafta, geçen hafta ya da seçtiğin tarihler arasında ne yaptığını gün gün görürsün. Çözdüğün sorunun numarasına basınca soru ve çözümü açılır.
+- **Kısa haftalık rapor:** Kaç soru çözdün, kaçı doğru, hangi konulara çalıştın, hangisi daha çok soru istiyor.
+- **Böyle devam edersen:** Hangi haftanın sonunda DGS’nin hangi sorularını öğrenmiş olacağın, tarihi ve yaklaşık net hedefiyle.
+- Ana ekrandaki gün şeridinde artık önceki günler de var. “Haftalık karne” ve “Kaç günde ne biter” bu sayfada birleşti.
