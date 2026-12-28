@@ -82,6 +82,7 @@ H('pdf', async (data, ad) => { const t = String(ad).replace(/[^\p{L}\p{N} _.-]/g
 H('yazdir', async data => { const w = await sayfa(data); return new Promise(ok => w.webContents.print({ printBackground: true, pageSize: 'A4' }, (b, e) => { w.destroy(); ok(b || /cancel/i.test(e || '') ? { ok: b } : { hata: 'Yazıcıya gönderilemedi: ' + e }); })); });
 /* --- ÖSYM kitapçıkları: ÖSYM’nin kendi sitesinden bu bilgisayara iner, özeti tutmayan dosya kullanılmaz --- */
 const OSD = require('./js/q_osym.js'), osYol = y => path.join(app.getPath('userData'), 'osym', y + '.pdf'), osIs = {};
+const OKD = require('./js/q_kendi.js'), okVar = y => +y > 2100 && Object.hasOwn(OKD, y - 100) && fs.existsSync(osYol(y));
 const osVar = y => Object.hasOwn(OSD, y) && fs.existsSync(osYol(y));
 const osIndir = y => osIs[y] || (osIs[y] = (async () => {
   if (!Object.hasOwn(OSD, y)) return { hata: 1 }; if (osVar(y)) return { ok: 1 };
@@ -91,9 +92,19 @@ const osIndir = y => osIs[y] || (osIs[y] = (async () => {
     fs.mkdirSync(path.dirname(osYol(y)), { recursive: true }); fs.writeFileSync(osYol(y) + '.iniyor', b); fs.renameSync(osYol(y) + '.iniyor', osYol(y)); return { ok: 1 };
   } catch (e) { hataYaz('ösym', y, e.message); return { ag: 1 }; }
 })().finally(() => { delete osIs[y]; }));
-H('osymVar', () => Object.keys(OSD).filter(osVar).map(Number));
+H('osymVar', () => [...Object.keys(OSD).filter(osVar), ...Object.keys(OKD).map(y => +y + 100).filter(okVar)].map(Number));
+/* Kullanıcının kendi DGS PDF’leri: İndirilenler, Masaüstü ve Belgeler’de boyu tutan dosya aranır, özeti de tutarsa uygulamanın klasörüne kopyalanır.
+   Hiçbir dosya internete gönderilmez; asıl dosyaya dokunulmaz. sec: aramak yerine dosyayı kullanıcı gösterir */
+const okEksik = () => Object.keys(OKD).filter(y => !okVar(+y + 100));
+const okAl = async d => { try { const n = (await fs.promises.stat(d)).size, y = okEksik().find(y => OKD[y].b === n); if (!y) return 0; const b = await fs.promises.readFile(d); if (crypto.createHash('sha256').update(b).digest('hex') !== OKD[y].h) return 0; const v = osYol(+y + 100); fs.mkdirSync(path.dirname(v), { recursive: true }); fs.writeFileSync(v + '.iniyor', b); fs.renameSync(v + '.iniyor', v); return 1; } catch { return 0; } };
+H('osymKendi', async sec => {
+  if (sec) { const r = await dialog.showOpenDialog(win, { title: 'DGS sorularının PDF dosyalarını seç', properties: ['openFile', 'multiSelections'], filters: [{ name: 'PDF', extensions: ['pdf'] }] }); if (r.canceled) return { iptal: 1, eksik: okEksik() }; let n = 0; for (const f of r.filePaths) n += await okAl(f); return { n, sec: r.filePaths.length, eksik: okEksik() }; }
+  let kota = 6000, n = 0; const S = ['downloads', 'desktop', 'documents'].map(k => { try { return [app.getPath(k), 0]; } catch { return null; } }).filter(Boolean);
+  while (S.length && kota > 0 && okEksik().length) { const [k, d] = S.shift(); let L; try { L = await fs.promises.readdir(k, { withFileTypes: true }); } catch { continue; } for (const e of L) { if (--kota < 0) break; const t = path.join(k, e.name); if (e.isDirectory()) { if (d < 3 && !/^(\.|node_modules$|\$)/.test(e.name)) S.push([t, d + 1]); } else if (e.isFile() && /\.pdf$/i.test(e.name)) n += await okAl(t); } }
+  return { n, eksik: okEksik() };
+});
 H('osymIndir', y => osIndir(String(y)));
-H('osym', async y => { const r = await osIndir(String(y)); return r.ok ? { b: fs.readFileSync(osYol(String(y))) } : r; });
+H('osym', async y => { if (okVar(y)) return { b: fs.readFileSync(osYol(String(y))) }; const r = await osIndir(String(y)); return r.ok ? { b: fs.readFileSync(osYol(String(y))) } : r; });
 /* --- GitHub güncellemesi --- */
 const DEPO = 'GLR-123/basamak'; let bulunan = null, indirilen = null, iniyor = false;
 const surumK = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };

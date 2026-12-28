@@ -22,7 +22,7 @@ const YER=[
 ['git:cikmis','Çıkmış sorular','Soru çöz, Çıkmış sorular sekmesi','ÖSYM kitapçıklarına bağlantı ve yanıt girişi','cikmis|osym sorulari|gecmis yil|onceki yil'],
 ['git:deneme','Deneme sınavı','menüde Deneme','tam ve bölüm denemeleri, eski sonuçlar ve raporlar','deneme|sinav coz|rapor'],
 ['git:kagit','Kâğıt test hazırla','Deneme, Kâğıt test sekmesi','istediğin konulardan yazdırılacak test','kagit test|test hazirla|kendi test|konu test yazdir'],
-['git:plan','Çalışma planı','menüde Plan ve hedef','90 günlük program, bütün günler ve kalıplar','90 gun|program|calisma plan|planim|takvim'],
+['git:plan','Çalışma planı','menüde Plan ve hedef','Günlük program, bütün günler ve soru sıraları','90 gun|program|calisma plan|planim|takvim'],
 ['git:yol','Sınava kadar','Plan ve hedef, Sınava kadar sekmesi','hafta hafta konular ve deneme takvimi','sinava kadar|calisma yolu|hafta hafta|deneme takvim'],
 ['git:hedef','Puan hedefi','Plan ve hedef, Puan hedefi sekmesi','puan tahmini, bölüm tabanları, tercih listesi','puan|taban|tercih|onlisans|ortalama gir|obp'],
 ['git:defter','Yanlış defteri','menüde Yanlış defteri','yanlış ve boş sorular, süzme, silme','yanlis defter|yanlislarim|yanlis yaptig|yanlis soru|hatalarim|bos biraktig|defter'],
