@@ -25,7 +25,7 @@ const soKod=k=>{const m=/^K(\d+)\.(\d+)$/i.exec(k||''),x=m&&SO.L?.[+m[1]-1],y=x?
 /* kaydet: aynı gün aynı soru bir kez yazılır */
 function soYaz({b,q,t,o,g=gunS(),id}){const D=S.kv.sordu=S.kv.sordu||{},u=(b?.q||q)?.uid||'',Q=b?.q||q;if(!Q&&!DGS.T[t])return null;const on=Object.entries(D).find(([k,x])=>x.g===g&&(u?x.u===u:!x.u&&x.t===t&&Date.now()-k<36e5));
 const x=on?on[1]:{g,u,p:Q?.pid||'',t:Q?.topic||t,k:b?soAd(b.t.ad):'',n:b?.n||0,o:'',c:0};x.c++;if(o)x.o=o;put('sordu',{...D,[on?on[0]:id||Date.now()]:x});
-if(Q){const w=S.df[Q.uid]||{uid:Q.uid,q:Q,topic:Q.topic,ek:g,tur:'ipucu',secim:null,err:''};if(!S.df[Q.uid]||w.durum==='ogrenildi'){Object.assign(w,{kutu:0,durum:'tekrar',due:ekle(gunS(),1)})}w.sor=1;S.df[Q.uid]=w;API.defter(w)}return x}
+if(Q){const du=S.df[Q.asil]?Q.asil:Q.uid,w=S.df[du]||{uid:Q.uid,q:Q,topic:Q.topic,ek:g,tur:'ipucu',secim:null,err:''};if(!S.df[du]||w.durum==='ogrenildi'){Object.assign(w,{kutu:0,durum:'tekrar',due:ekle(gunS(),1)})}w.sor=1;S.df[du]=w;API.defter(w)}return x}
 /* yanıt gelince çağrılır: notu ayıklar, kaydeder */
 function soNot(r){const c=SO.ctx||{};SO.ctx=null;let k='',t='',o='';r.t=String(r.t||'').replace(/[ \t]*[\[{`(]*\bnot:[ \t]*([\w.\-]+)[ \t]*\|[ \t]*([a-zçğıöşü\-]+)[ \t]*\|[ \t]*([^}\]\n`|]{2,110})[}\]`)]*/gi,(m,a,b,d)=>{k=a;t=b.toLowerCase();o=d.trim();return''}).trimEnd();
 if(!c.b&&!c.q&&!o)return;try{const x=soYaz({b:c.b||soKod(k),q:c.q,t,o:o.replace(/[<>]/g,'')});if(x)r.so=x.u?`Not ettim: ${x.k?`${x.k}, ${x.n}. soru`:DGS.T[x.t].n}. Yarın tekrar soracağım.`:`Not ettim: ${DGS.T[x.t].n}.`}catch(e){console.error(e)}}
