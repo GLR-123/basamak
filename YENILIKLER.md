@@ -1,6 +1,6 @@
-- Günün işi artık yalnız sayısal. Geometri, günlük problem ve sözel “Ekstra” bölümünde duruyor; yapmasan da günün tamam sayılıyor, sorular orada bekliyor.
-- “Rapor ve ilerleme” sayfasında ilerleme tablon var: her konuda kaç soru çözdüğün, yüzde kaçını bildiğin ve bunun DGS’de yaklaşık kaç net getirdiği.
-- Haftanın sınavı: o hafta çalıştığın soru tiplerinden, sayıları değişmiş birer soru. Yazdırabilir ya da ekranda çözebilirsin.
-- Tablo iyi gideni sayıyla söylüyor, eksiği de “Dost acı söyler” diye açıkça yazıyor.
-- Yanlış tekrarında aynı soru değil, sayıları değişmiş hâli geliyor. Çözümlerin altında “Neden böyle?” kutusu var.
-- Puan hedefinde %50 indirimli, ücretli ve Kıbrıs programları da var.
+- Mimarlık tabanları artık ÖSYM'nin kendi dosyalarından: 2026'da öğrenci alan 130 programın hepsi, son yılların puanlarıyla. Her okulun yanında girmek için gereken sayısal net yazıyor.
+- Okul arayıp “Hedef yap” diyebilirsin. Çalışman o okulun en zor yılındaki nete göre ayarlanır; seçmezsen hedef 35 net.
+- Her güne süreli “Hız turu” eklendi: 10 soru, 20 dakika. 7 doğru yaptıkça süre 15 dakikaya kadar kısalıyor. Yazdırılabiliyor.
+- Plan sayfasında hedef nete giden takvim var: hangi tarihte denemede kaç net görmen gerektiği, tutup tutmadığı.
+- Program bittikten sonra da sınava kadar her günün işi hazır: yarım sınav, hız turu, oturmayanlar ve pazar günü tam deneme.
+- Geometri, günlük problem ve sözel ekstra; ilerleme tablon ve haftanın sınavı “Rapor ve ilerleme” sayfasında.

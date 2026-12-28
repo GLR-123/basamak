@@ -11,7 +11,7 @@ const f=g=>Object.values(K).filter(x=>g(x.g)).reduce((a,x)=>a+x.net,0);return il
 /* bu hafta ve önceki haftanın sonu */
 const ilHf=()=>{const h=pzt(gunS());return{h,L:S.cz.filter(x=>x.gun>=h&&x.mode!=='cerez'),once:ilHes(ekle(h,-1)),simdi:ilHes()}};
 /* sıradaki eşik: 2026 Mimarlık tabanına yeten sayısal net */
-function ilEsik(v){const E=[[247.09,20,'en düşük tabanlı ücretli vakıf'],[268.3,28,'en düşük tabanlı devlet'],[277.8,32,'devlet üniversitelerinin ortası'],[284,36,'devletlerin çoğu']];const n={say:v.say,soz:v.soz};for(const[t,y,ad]of E){const g=obp()==null?y:Math.ceil(v.say+ekNet(t,n));if(g>v.say&&g<=50)return{g,ad}}return null}
+function ilEsik(v){const n={say:v.say,soz:v.soz},E=[[247.09,20,'en düşük tabanlı ücretli vakıf'],[268.23,28,'en düşük tabanlı devlet'],[277.8,32,'devlet üniversitelerinin ortası']].map(([t,y,ad])=>({g:obp()==null?y:Math.ceil(v.say+ekNet(t,n)),ad})).filter(x=>x.g<hdNetH()),m=hdOkul();E.push({g:hdNetH(),ad:m?`hedefin ${m[0]}, en zor yıla göre`:'devletlerin çoğu'});return E.sort((a,b)=>a.g-b.g).find(x=>x.g>v.say)||null}
 /* son gerçek ölçüm: en az 50 sayısal soruluk deneme */
 const ilDen=()=>[...S.dn].reverse().find(d=>d.tam||(d.sn||0)>=50);
 const ilS=x=>p1(Math.round(x*10)/10);
@@ -44,7 +44,7 @@ ${H.length>1?`<h3>Haftalara göre sayısal net</h3>${gCizgi(H,{birim:'net'})}`:'
 <p class="kucuk-y">Tahmindir. Son yanıtlarına bakar, az soruyla yüksek net yazmaz. Hiç çözmediğin soru tipi ve konu sıfır sayılır; bu yüzden yeni konu gördükçe netin yükselir.</p>`:'<p class="bosy">İlk sorularını çözünce konu konu netin burada görünür.</p>'}</section>`}
 pKarne=(f=>Object.assign(()=>f().replace('<section class="kart" id="gcrap">',m=>ilKart()+hsKart()+m),{sonra:f.sonra}))(pKarne);
 /* ana ekranda tek satır */
-const ilSat=()=>{const{once,simdi:v}=ilHf();if(!v.say)return'';const f=v.say-once.say;return`<button class="ils" data-do="git:karne"><span>Çalıştıkların şu an yaklaşık</span><b>${ilS(v.say)} sayısal net</b><span>${f>=.1?`bu hafta +${ilS(f)}`:`${v.gor} / 50 soru tipini gördün`}</span>${ic('sag')}</button>`};
+const ilSat=()=>{const{once,simdi:v}=ilHf();if(!v.say)return'';const f=v.say-once.say;return`<button class="ils" data-do="git:karne"><span>Çalıştıkların şu an yaklaşık</span><b>${ilS(v.say)} / ${hdNetH()} sayısal net</b><span>${f>=.1?`bu hafta +${ilS(f)}`:`${v.gor} / 50 soru tipini gördün`}</span>${ic('sag')}</button>`};
 d9Bugun=(f=>plan=>{const h=f(plan),i=h.lastIndexOf('<div class="sira hizli">');return plan||i<0||D9.gz!=null&&D9.gz!==d9Bug().i?h:h.slice(0,i)+ilSat()+h.slice(i)})(d9Bugun);
 pSonuc=(f=>()=>{const h=f(),e=O?.e;return e&&O.oz&&e.ad?.startsWith(HSAD)?h.replace('<section class="kart sonk">',()=>`<section class="kart yatay"><div><h2>${e.n} soruda ${sayi(e.net)} net</h2><p>${hsYorum(e)}</p></div>${btn('İlerleme tablom','git:karne','ikin')}</section><section class="kart sonk">`):h})(pSonuc);
 Object.assign(ACT,{hsBas:()=>{const Q=hsSoru();if(Q.length<5)return tost('Haftanın sınavı için en az 5 soru tipi çözmüş olman gerekiyor.');baslat({ad:HSAD,mod:'sinav',Q,lim:Q.length*102})},
